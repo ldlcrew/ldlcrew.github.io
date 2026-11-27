@@ -332,22 +332,17 @@ body { font-stretch: 125%; background:
 .book { position: relative; border-top: 1px solid var(--line); overflow: hidden; }
 .book-grid { border-top: 0; }
 /* luci argento fatte in CSS, come nella foto */
-/* raggi di luce Tiffany, fatti in CSS (niente foto) */
-.book::before, .shop::before, .book::after, .shop::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+/* raggio di luce Tiffany, fatto in CSS (niente foto): solo nella fascia in alto, leggero */
+.book::before, .shop::before, .book::after, .shop::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 300px; pointer-events: none; }
 .book::before, .shop::before {
   background:
-    radial-gradient(150% 80% at -4% -31%, transparent 56.6%, rgb(255 255 255 / .95) 57.1%, rgb(129 216 208 / .9) 57.6%, transparent 58.4%),
-    radial-gradient(150% 80% at -4% -35%, transparent 57%, rgb(129 216 208 / .55) 57.4%, transparent 58.2%),
-    radial-gradient(130% 75% at 112% 128%, transparent 56.6%, rgb(255 255 255 / .9) 57.1%, rgb(129 216 208 / .85) 57.6%, transparent 58.4%),
-    radial-gradient(130% 75% at 118% 128%, transparent 57%, rgb(129 216 208 / .45) 57.4%, transparent 58.2%); }
-.book::after, .shop::after { filter: blur(16px); opacity: .45;
-  background:
-    radial-gradient(150% 80% at -4% -31%, transparent 54%, rgb(64 214 200 / .55) 57.2%, transparent 61%),
-    radial-gradient(130% 75% at 112% 128%, transparent 54%, rgb(64 214 200 / .5) 57.2%, transparent 61%),
-    radial-gradient(50% 35% at 30% 10%, rgb(129 216 208 / .12), transparent 70%); }
+    radial-gradient(760px 300px at -60px -150px, transparent 97.2%, rgb(255 255 255 / .8) 98.2%, rgb(129 216 208 / .7) 99%, transparent 100%),
+    radial-gradient(760px 300px at -60px -170px, transparent 97.6%, rgb(129 216 208 / .4) 98.6%, transparent 99.8%); }
+.book::after, .shop::after { filter: blur(14px);
+  background: radial-gradient(760px 300px at -60px -150px, transparent 93%, rgb(64 214 200 / .5) 98%, transparent 103%); }
 .t-display, .shop h1 { filter: drop-shadow(0 0 8px rgb(129 216 208 / .2)); }
 .book::before, .shop::before, .book::after, .shop::after { z-index: 0; }
-.book::before, .shop::before { opacity: .55; }
+.book::before, .shop::before { opacity: .4; }
 .book > *, .shop > * { position: relative; z-index: 1; }
 .shop { position: relative; overflow: hidden; }
 /* logo grande sopra il video */
@@ -365,7 +360,7 @@ body { font-stretch: 125%; background:
 .mlist button small { margin-left: auto; font-size: 11px; letter-spacing: .06em; color: var(--muted); }
 .mlist button::after { content: "→"; font-size: 13px; color: var(--muted); transition: transform .2s; }
 .mlist button:hover::after { transform: translateX(4px); }
-.mlist button:hover { color: #9ad6d3; }
+@media (hover: hover) { .mlist button:hover { color: #9ad6d3; } }
 .shop .crumbs a { color: var(--muted); } .shop .crumbs span { color: var(--black); }
 @media (prefers-reduced-motion: reduce) { .mlist button::after { transition: none; } }
 
@@ -384,7 +379,29 @@ body { font-stretch: 125%; background:
 /* elenco dello shop con lo stesso stile */
 .mlist button { font-size: 16px; letter-spacing: 0; text-transform: none; padding: 17px 0; }
 .mlist button::after { content: ""; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-top: 1.5px solid currentColor; transform: rotate(45deg); margin-right: 4px; }
-.mlist button:hover::after { transform: rotate(45deg) translate(2px, -2px); }
+@media (hover: hover) { .mlist button:hover::after { transform: rotate(45deg) translate(2px, -2px); } }
+
+/* brand e servizi */
+.brands { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+@media (max-width: 767px) { .brands { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.brand { aspect-ratio: 3 / 2; display: grid; place-items: center; border: 1px solid var(--line); background: linear-gradient(160deg, #17191c, #101113); color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.servizi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+@media (max-width: 900px) { .servizi { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .servizi { grid-template-columns: 1fr; } }
+.serv { border: 1px solid var(--line); padding: 20px 18px; display: grid; align-content: start; gap: 10px; background: linear-gradient(160deg, #15171a, #0f1012); scroll-margin-top: 90px; }
+.serv h3 { font-family: var(--serif); font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: #81d8d0; }
+.serv p { margin: 0; color: #c3c6cc; font-size: 14px; }
+
+/* menu con lo stesso stile delle pagine: raggio in alto e titoli Tiffany */
+.drawer::before, .drawer::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 300px; pointer-events: none; z-index: 0; }
+.drawer::before { opacity: .4; background:
+  radial-gradient(760px 300px at -60px -150px, transparent 97.2%, rgb(255 255 255 / .8) 98.2%, rgb(129 216 208 / .7) 99%, transparent 100%),
+  radial-gradient(760px 300px at -60px -170px, transparent 97.6%, rgb(129 216 208 / .4) 98.6%, transparent 99.8%); }
+.drawer::after { filter: blur(16px); opacity: .3; background: radial-gradient(760px 300px at -60px -150px, transparent 93%, rgb(64 214 200 / .5) 98%, transparent 103%); }
+.drawer > * { position: relative; z-index: 1; }
+.drawer .dhead button span, .drawer .dlist .strong .t { background: var(--teal); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.drawer .dhead button span { font-family: var(--serif); font-size: 18px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.drawer { background: linear-gradient(180deg, #121316 0%, #0c0d0f 60%) !important; }
 </style>
 </head>
 <body>
@@ -454,6 +471,14 @@ body { font-stretch: 125%; background:
 
 
 
+  <section id="brand" class="page">
+    <div class="drop-head">
+      <h2 class="t-section">I nostri brand</h2>
+      <p>Siamo multibrand: scegliamo i capi da tanti marchi diversi, per darti il meglio di ogni stile.</p>
+    </div>
+    <div class="brands"><div class="brand"><span>[brand 1]</span></div><div class="brand"><span>[brand 2]</span></div><div class="brand"><span>[brand 3]</span></div><div class="brand"><span>[brand 4]</span></div><div class="brand"><span>[brand 5]</span></div><div class="brand"><span>[brand 6]</span></div><div class="brand"><span>[brand 7]</span></div><div class="brand"><span>[brand 8]</span></div></div>
+  </section>
+
   <section id="storia" class="page">
     <div class="about">
       <div class="about-ph"><div class="ph dark"><span class="what">Foto: Luca in showroom, ritratto in bianco e nero</span></div></div>
@@ -482,6 +507,19 @@ body { font-stretch: 125%; background:
     <div class="loc"><span>Sartoria inclusa</span><span>Fatto a mano</span></div>
     <h2>Sartoria inclusa.<br>Ogni orlo, fatto a mano.</h2>
   </div>
+
+  <section id="servizi" class="page">
+    <div class="drop-head">
+      <h2 class="t-section">Compri tranquillo</h2>
+      <p>Quello che è incluso quando compri da LDL Crew.</p>
+    </div>
+    <div class="servizi">
+      <article class="serv" id="spedizione"><h3>Spedizione inclusa</h3><p>La spedizione la paghiamo noi, non è a carico tuo.</p><p class="todo">[dettagli da Luca]</p></article>
+      <article class="serv" id="resi"><h3>Resi</h3><p>Hai cambiato idea, o il capo ha un difetto? Entro una settimana dall'acquisto lo cambi, come in negozio.</p><p class="todo">[dettagli da Luca]</p></article>
+      <article class="serv" id="garanzia"><h3>Garanzia sul prodotto</h3><p>Se dopo qualche mese un capo ha un problema, per esempio si restringe al lavaggio, scrivici. Te lo cambiamo con lo stesso articolo, oppure usi quello che hai speso per un altro capo. Non perdi soldi: al resto pensiamo noi con l'azienda.</p><p class="todo">[dettagli da Luca]</p></article>
+      <article class="serv"><h3>Sartoria inclusa</h3><p>Orli e aggiusti per sistemarti il capo addosso, senza costi in più.</p></article>
+    </div>
+  </section>
 
   <section id="prenota" class="page book">
     <div class="book-grid">
@@ -546,8 +584,9 @@ body { font-stretch: 125%; background:
       <h4>Aiuto</h4>
       <a href="#home" data-go="prenota">Prenota</a>
       <a href="#home" data-go="sartoria">Sartoria inclusa</a>
-      <a href="#home" data-go="prenota">Garanzia sul pezzo</a>
-      <a href="#home" data-go="prenota">Spedizioni <span style="opacity:.6">[da confermare]</span></a>
+      <a href="#home" data-go="garanzia">Garanzia sul prodotto</a>
+      <a href="#home" data-go="resi">Resi</a>
+      <a href="#home" data-go="spedizione">Spedizione inclusa</a>
     </div>
     <div class="f-col">
       <h4>LDL Crew</h4>
@@ -614,25 +653,29 @@ function drawer(level, id) {
   let h = "";
   if (level === 0) {
     h = `<ul class="dlist page">
-      <li><button type="button" class="strong" data-dl="1">Abbigliamento ${CHEV}</button></li>
-      <li><button type="button" class="strong" data-dl="2" data-id="accessori">Accessori ${CHEV}</button></li>
-      <li><a class="strong" href="#home" data-go="drop">New drop</a></li>
+      <li><button type="button" class="strong" data-dl="1"><span class="t">Abbigliamento</span> ${CHEV}</button></li>
+      <li><button type="button" class="strong" data-dl="2" data-id="accessori"><span class="t">Accessori</span> ${CHEV}</button></li>
+      <li><a class="strong" href="#home" data-go="drop"><span class="t">New drop</span></a></li>
     </ul>
     <ul class="dlist small page">
       <li><a href="#home" data-go="storia">Chi sono</a></li>
+      <li><a href="#home" data-go="brand">I nostri brand</a></li>
       <li><a href="#home" data-go="look">Condividi il tuo look</a></li>
       <li><a href="#home" data-go="sartoria">Sartoria inclusa</a></li>
+      <li><a href="#home" data-go="spedizione">Spedizione inclusa</a></li>
+      <li><a href="#home" data-go="resi">Resi</a></li>
+      <li><a href="#home" data-go="garanzia">Garanzia sul prodotto</a></li>
       <li><a href="https://wa.me/" target="_blank" rel="noopener">Prenota su WhatsApp</a></li>
       <li><a href="https://www.instagram.com/luca_di_laura/" target="_blank" rel="noopener">Instagram</a></li>
       <li><a href="#home" data-go="contatti">Contatti</a></li>
     </ul>`;
   } else if (level === 1) {
-    h = `<div class="dhead page"><button type="button" data-dl="0">${BACK} Abbigliamento</button></div>
+    h = `<div class="dhead page"><button type="button" data-dl="0">${BACK} <span>Abbigliamento</span></button></div>
     <ul class="dlist page"><li><a class="all" href="#shop">Vedi tutto</a></li>` +
       CLOTHES.map(c => `<li><button type="button" data-dl="2" data-id="${c.id}">${c.name} ${CHEV}</button></li>`).join("") + `</ul>`;
   } else {
     const col = id === "accessori" ? ACC : CLOTHES.find(c => c.id === id);
-    h = `<div class="dhead page"><button type="button" data-dl="${id === "accessori" ? 0 : 1}">${BACK} ${col.name}</button></div>
+    h = `<div class="dhead page"><button type="button" data-dl="${id === "accessori" ? 0 : 1}">${BACK} <span>${col.name}</span></button></div>
     <ul class="dlist page"><li><a class="all" href="#${col.id}">Vedi tutto</a></li>` +
       col.subs.map(s => `<li><a href="#${col.id}" data-sub="${s}">${s}</a></li>`).join("") + `</ul>`;
   }
