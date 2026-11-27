@@ -1,30 +1,32 @@
 <!doctype html>
-<html lang="it" style="background:#0b0b0c">
+<html lang="it" style="background:#0c0d0f">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>body{margin:0}img{max-width:100%}</style>
 <title>LDL Crew Showroom</title>
-<meta name="theme-color" id="theme-color" content="#0b0b0c">
+<meta name="theme-color" id="theme-color" content="#0c0d0f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Cinzel:wght@400&family=Inter:wght@400;500&display=swap">
 <style>
 /* Layout: la griglia di Morrow. Margine pagina 15px, spazio tra foto 10px, sezioni a 72-96px, titoli serif stretti, testo 14px, foto senza bordi ne' ombre */
 :root {
-  --white: #e7e8eb;
-  --black: #141518;
-  --muted: #6b6e75;      /* prezzi e testi secondari */
-  --ph: #d2d4d8;         /* foto mancante, chiaro come gli sfondi prodotto */
-  --ph-dark: #34363b;    /* foto mancante su cui va testo bianco */
-  --night: #1c1d21;      /* footer */
-  --night-line: #303237;
+  --white: #0c0d0f;
+  --black: #f2f3f5;
+  --muted: #9a9ea6;      /* prezzi e testi secondari */
+  --ph: #1a1c20;         /* foto mancante, chiaro come gli sfondi prodotto */
+  --ph-dark: #22252a;    /* foto mancante su cui va testo bianco */
+  --night: #08090a;      /* footer */
+  --night-line: #22252a;
   --page: 15px;
   --gap: 10px;
   --section: 72px;
   --serif: "Archivo", "Arial Narrow", Arial, sans-serif;
   --sans: "Inter", Arial, sans-serif;
-  color-scheme: light;
+  color-scheme: dark;
+  --teal: linear-gradient(180deg, #ffffff 0%, #cdeceb 38%, #2fa6a3 100%);
+  --line: #26292e;
   --graphite: linear-gradient(180deg, #3a3c42 0%, #1b1c20 100%);
   --onimg: #ffffff;
   --silver: linear-gradient(180deg, #ffffff 0%, #d4d6da 45%, #8b8e95 100%);
@@ -78,7 +80,7 @@ h1, h2, h3 { margin: 0; font-weight: 400; text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) { .fixed-nav { transition: none; } }
 .drawer { position: fixed; inset: 0; z-index: 70; background: var(--white); padding-top: env(safe-area-inset-top, 0px); display: grid; align-content: start; }
 .drawer { overflow-y: auto; }
-.drawer .nav { border-bottom: 1px solid var(--ph); }
+.drawer .nav { border-bottom: 1px solid var(--line); }
 .drawer .burger { font-size: 13px; }
 .drawer .dgroup { padding-block: 22px 6px; }
 .drawer .dgroup + .dgroup { border-top: 1px solid var(--ph); }
@@ -104,12 +106,15 @@ section { padding-top: var(--section); }
 
 #home > :not(.hero), #shop-view { background: var(--white); }
 
+.drop-head { display: grid; gap: 6px; padding-bottom: 20px; }
+.drop-head p { margin: 0; color: var(--muted); }
+
 /* foto mancanti */
 .ph { position: relative; display: block; width: 100%; background: var(--ph); overflow: hidden; }
-.ph::after { content: "?"; position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--serif); font-size: 64px; color: rgb(0 0 0 / .12); }
+.ph::after { content: "?"; position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--serif); font-size: 64px; color: rgb(255 255 255 / .1); }
 .ph.dark { background: var(--ph-dark); }
 .ph.dark::after { color: rgb(255 255 255 / .16); }
-.ph .what { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: 12px; font-size: 11px; line-height: 1.3; color: rgb(0 0 0 / .42); }
+.ph .what { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: 12px; font-size: 11px; line-height: 1.3; color: rgb(255 255 255 / .4); }
 .ph.dark .what { color: rgb(255 255 255 / .5); top: 12px; bottom: auto; }
 
 /* griglia prodotti */
@@ -159,7 +164,7 @@ section { padding-top: var(--section); }
 /* il caffè in showroom */
 .journal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
 .journal .intro { grid-column: 2; display: grid; align-content: start; gap: 16px; padding-right: 15px; }
-.journal .intro p { margin: 0; color: #45474d; }
+.journal .intro p { margin: 0; color: #c3c6cc; }
 .story { position: relative; display: block; color: var(--onimg); min-width: 0; }
 .story .ph { aspect-ratio: 345 / 518; }
 .story .cap { position: absolute; z-index: 2; left: 15px; right: 15px; bottom: 20px; display: grid; gap: 6px; }
@@ -226,14 +231,14 @@ footer h4 { margin: 0 0 6px; font-size: 14px; font-weight: 500; text-transform: 
 .about-ph .ph { aspect-ratio: 715 / 860; }
 .about-txt { grid-column: 3 / span 2; display: grid; gap: 16px; align-content: start; max-width: 520px; padding-top: 4px; }
 .about-txt h2 { margin-bottom: 8px; }
-.about-txt p { margin: 0; color: #45474d; }
+.about-txt p { margin: 0; color: #c3c6cc; }
 .about-txt blockquote { margin: 10px 0 0; font-family: var(--serif); font-size: 26px; line-height: 1.2; }
 .about-txt .sign { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 @media (max-width: 767px) { .about { grid-template-columns: 1fr; } .about-ph, .about-txt { grid-column: 1; } .about-txt { padding-top: 14px; } }
 
 /* condividi il tuo look */
 .look-head { display: grid; gap: 14px; padding-bottom: 24px; max-width: 760px; }
-.look-head p { margin: 0; font-size: 16px; color: #45474d; max-width: 52ch; }
+.look-head p { margin: 0; font-size: 16px; color: #c3c6cc; max-width: 52ch; }
 .look-row { display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 420px); gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
 .look-row::-webkit-scrollbar { display: none; }
 .look { position: relative; scroll-snap-align: start; display: grid; gap: 0; }
@@ -292,34 +297,48 @@ footer h4 { margin: 0 0 6px; font-size: 14px; font-weight: 500; text-transform: 
 .bag .cta { background: var(--white); color: var(--black); padding: 11px 18px; }
 @media (prefers-reduced-motion: reduce) { .bag, .bag.on { transition: none; } .prod .pick { transition: none; } }
 
-/* ===== colori della foto: grafite, grigio, argento ===== */
-body { font-stretch: 125%; background: linear-gradient(180deg, #eef0f2 0%, #e2e4e7 100%) fixed; }
-#home > :not(.hero):not(.closing):not(.craft), #shop-view { background: #e7e8eb; }
-.t-section { font-size: 17px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
-.t-display, .shop h1 { background: linear-gradient(180deg, #2b2d32 0%, #5e6168 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.closing h2, .craft h2, .cat .name span { background: linear-gradient(180deg, #ffffff 0%, #d4d6da 45%, #9a9da4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* ===== colori: grafite, argento e verde-acqua del logo, senza foto ===== */
+body { font-stretch: 125%; background:
+  radial-gradient(1100px 420px at -10% 0%, rgb(255 255 255 / .07), transparent 60%),
+  radial-gradient(900px 500px at 110% 40%, rgb(255 255 255 / .05), transparent 60%),
+  linear-gradient(180deg, #121316 0%, #0c0d0f 40%, #0a0b0c 100%) fixed; }
+#home > :not(.hero), #shop-view { background: transparent; }
+.t-section { font-size: 19px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; display: inline-block; }
+.t-display, .shop h1, .t-section, .group h2, .about-txt h2, .look-head h2 { background: var(--teal); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.closing h2, .craft h2, .cat .name span { background: var(--teal); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .t-display { font-size: clamp(24px, 2.8vw, 40px); font-weight: 500; letter-spacing: .01em; line-height: 1.05; }
-.closing h2, .craft h2 { font-size: clamp(26px, 3vw, 44px); font-weight: 500; }
+.closing h2, .craft h2 { font-size: clamp(24px, 2.8vw, 40px); font-weight: 500; }
 .shop h1 { font-size: clamp(24px, 2.6vw, 36px); font-weight: 500; }
-.cat .name span { font-size: clamp(24px, 2.8vw, 40px); font-weight: 500; border-bottom-color: #c9cbd0; }
+.cat .name span { font-size: clamp(24px, 2.8vw, 40px); font-weight: 500; border-bottom-color: #9ad6d3; }
 .group h2 { font-size: 15px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
 .story .cap span { font-size: 17px; font-weight: 500; text-transform: uppercase; }
-.about-txt blockquote { font-size: 19px; line-height: 1.3; font-weight: 400; }
-.book-steps li::before { font-size: 20px; color: #6b6e75; }
-.ph { background: linear-gradient(160deg, #dcdee2 0%, #c9ccd1 100%); }
-.ph.dark { background: linear-gradient(160deg, #3a3c42 0%, #1b1c20 100%); }
-.wa-btn { background: var(--graphite); color: #f1f2f4; }
-.wa-btn:hover { background: #111214; }
-.bag { background: var(--graphite); color: #f1f2f4; }
-.bag .cta { background: linear-gradient(180deg, #f4f5f6, #c3c6cb); color: #141518; }
-.wa-float { background: var(--graphite); color: #f1f2f4; }
-.prod .new { background: #141518; color: #f1f2f4; }
-.prod .pick { background: rgb(240 241 243 / .92); }
-.prod .pick[aria-pressed="true"] { background: var(--graphite); color: #f1f2f4; }
-.fixed-nav, .drawer, .ticker { background: #eceef0; }
-.fixed-nav { border-bottom-color: #d2d4d8; }
-.book { border-top: 1px solid #d2d4d8; }
+.about-txt blockquote { font-size: 19px; line-height: 1.3; font-weight: 400; color: #e9f6f5; }
+.eyebrow { color: #6fc3c0; }
+.book-steps li::before { font-size: 20px; color: #6fc3c0; }
+.book-steps li { border-bottom-color: var(--line); }
+.ph { background: linear-gradient(160deg, #1d2024 0%, #121417 100%); }
+.ph.dark { background: linear-gradient(160deg, #2a2d33 0%, #15171a 100%); }
+.wa-btn { background: linear-gradient(180deg, #f4f5f6, #b9bcc2); color: #0c0d0f; }
+.wa-btn:hover { background: #ffffff; }
+.bag { background: #17191c; color: #f2f3f5; border-top: 1px solid var(--line); }
+.bag .cta { background: linear-gradient(180deg, #f4f5f6, #b9bcc2); color: #0c0d0f; }
+.wa-float { background: linear-gradient(180deg, #f4f5f6, #a9acb2); color: #0c0d0f; }
+.prod .new { background: #f2f3f5; color: #0c0d0f; }
+.prod .pick { background: rgb(12 13 15 / .85); color: #f2f3f5; }
+.prod .pick[aria-pressed="true"] { background: #f2f3f5; color: #0c0d0f; }
+.fixed-nav, .drawer, .ticker { background: #0f1012; }
+.fixed-nav { border-bottom-color: var(--line); }
+.book { position: relative; border-top: 1px solid var(--line); overflow: hidden; }
 .book-grid { border-top: 0; }
+/* luci argento fatte in CSS, come nella foto */
+.book::before, .shop::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(140% 75% at -5% -10%, transparent 57%, rgb(255 255 255 / .45) 57.6%, transparent 58.6%),
+    radial-gradient(140% 75% at -5% -14%, transparent 57%, rgb(255 255 255 / .18) 57.4%, transparent 58.4%),
+    radial-gradient(120% 70% at 110% 120%, transparent 57%, rgb(255 255 255 / .35) 57.6%, transparent 58.6%),
+    radial-gradient(60% 50% at 0% 0%, rgb(255 255 255 / .1), transparent 70%); }
+.book > *, .shop > * { position: relative; }
+.shop { position: relative; overflow: hidden; }
 /* logo grande sopra il video */
 .hero .shade { height: 300px; background: radial-gradient(60% 70% at 50% 18%, rgb(0 0 0 / .55), transparent 70%), linear-gradient(to bottom, rgb(0 0 0 / .45), transparent); }
 .hero-logo { position: absolute; z-index: 39; left: 0; right: 0; top: 58px; display: grid; justify-items: center; gap: 6px; font-family: "Cinzel", "Times New Roman", serif; line-height: 1; pointer-events: none; font-stretch: normal; color: #fff; text-shadow: 0 2px 22px rgb(0 0 0 / .55), 0 0 2px rgb(0 0 0 / .35); }
@@ -329,53 +348,53 @@ body { font-stretch: 125%; background: linear-gradient(180deg, #eef0f2 0%, #e2e4
 .overlay-nav .nav-hero > * { pointer-events: auto; }
 @media (max-width: 767px) { .hero-logo { top: 64px; } }
 /* abbigliamento: elenco come il menu */
-.mlist { list-style: none; margin: 0 0 36px; padding: 0; border-top: 1px solid #d2d4d8; }
-.mlist li { border-bottom: 1px solid #d2d4d8; }
+.mlist { list-style: none; margin: 0 0 36px; padding: 0; border-top: 1px solid var(--line); }
+.mlist li { border-bottom: 1px solid var(--line); }
 .mlist button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: none; border: 0; padding: 16px 0; cursor: pointer; text-align: left; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--black); }
 .mlist button small { margin-left: auto; font-size: 11px; letter-spacing: .06em; color: var(--muted); }
 .mlist button::after { content: "→"; font-size: 13px; color: var(--muted); transition: transform .2s; }
 .mlist button:hover::after { transform: translateX(4px); }
-.mlist button:hover { color: #000; }
+.mlist button:hover { color: #9ad6d3; }
 .shop .crumbs a { color: var(--muted); } .shop .crumbs span { color: var(--black); }
 @media (prefers-reduced-motion: reduce) { .mlist button::after { transition: none; } }
 
 /* menu a livelli, come Adidas */
-.drawer .dhead { display: flex; align-items: center; gap: 10px; padding-block: 18px; border-bottom: 1px solid #d2d4d8; }
+.drawer .dhead { display: flex; align-items: center; gap: 10px; padding-block: 18px; border-bottom: 1px solid var(--line); }
 .drawer .dhead button { background: none; border: 0; padding: 0; cursor: pointer; display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; color: var(--black); }
 .drawer .dlist { list-style: none; margin: 0; padding-block: 10px; padding-left: max(var(--page), env(safe-area-inset-left, 0px)); padding-right: max(var(--page), env(safe-area-inset-right, 0px)); display: grid; }
-.drawer .dlist + .dlist { border-top: 1px solid #d2d4d8; }
+.drawer .dlist + .dlist { border-top: 1px solid var(--line); }
 .drawer .dlist a, .drawer .dlist button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 15px; padding-inline: 0; background: none; border: 0; cursor: pointer; text-align: left; font-size: 17px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--black); }
 .drawer .dlist a::after { content: none; }
 .drawer .dlist .strong { font-weight: 600; }
-.drawer .dlist.small a { font-size: 15px; padding-block: 10px; color: #33353a; }
+.drawer .dlist.small a { font-size: 15px; padding-block: 10px; color: #c3c6cc; }
 .drawer .chev { width: 9px; height: 16px; flex: none; }
 .drawer .dlist .all { text-decoration: underline; text-underline-offset: 4px; font-size: 15px; }
-.drawer .dfoot { border-top: 1px solid #d2d4d8; }
+.drawer .dfoot { border-top: 1px solid var(--line); }
 /* elenco dello shop con lo stesso stile */
 .mlist button { font-size: 16px; letter-spacing: 0; text-transform: none; padding: 17px 0; }
 .mlist button::after { content: ""; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-top: 1.5px solid currentColor; transform: rotate(45deg); margin-right: 4px; }
 .mlist button:hover::after { transform: rotate(45deg) translate(2px, -2px); }
 </style>
 </head>
-<body style="background:#0b0b0c">
+<body>
 
 
 
 <header class="fixed-nav" id="fixed-nav"><div class="ticker" aria-label="Avvisi"><div class="track">
   <span>Showroom privato, solo su appuntamento. <a href="#home" data-go="prenota">Prenota</a></span>
-  <span>Sartoria interna per orli e aggiusti</span>
-  <span>Da tre anni, un capo alla volta. <a href="#home" data-go="storia">La storia di Luca</a></span>
+  <span>Sartoria inclusa per orli e aggiusti</span>
+  <span>Da tre anni, un capo alla volta. <a href="#home" data-go="storia">Chi sono</a></span>
   <span>Nuovo drop ogni settimana. <a href="#shop">Vedi i capi</a></span>
   <span aria-hidden="true">Showroom privato, solo su appuntamento. <a href="#home" data-go="prenota" tabindex="-1">Prenota</a></span>
-  <span aria-hidden="true">Sartoria interna per orli e aggiusti</span>
-  <span aria-hidden="true">Da tre anni, un capo alla volta. <a href="#home" data-go="storia" tabindex="-1">La storia di Luca</a></span>
+  <span aria-hidden="true">Sartoria inclusa per orli e aggiusti</span>
+  <span aria-hidden="true">Da tre anni, un capo alla volta. <a href="#home" data-go="storia" tabindex="-1">Chi sono</a></span>
   <span aria-hidden="true">Nuovo drop ogni settimana. <a href="#shop" tabindex="-1">Vedi i capi</a></span>
 </div></div><div class="page nav">
   <button class="burger" type="button" data-drawer="open">Menu</button>
   <a class="logo" href="#home" style="grid-column:2"><b>LDL</b><small>CREW</small></a>
   <nav class="menu" aria-label="Menu">
     <a class="lg" href="#shop">Shop</a>
-    <a class="lg" href="#home" data-go="storia">La storia</a>
+    <a class="lg" href="#home" data-go="storia">Chi sono</a>
     <a class="lg" href="#home" data-go="prenota">Prenota</a>
     <button type="button" class="bag-btn">Preselezione (<span class="n">0</span>)</button>
   </nav>
@@ -394,21 +413,24 @@ body { font-stretch: 125%; background: linear-gradient(180deg, #eef0f2 0%, #e2e4
     </div><div class="hero-logo" aria-hidden="true"><b>LDL</b><small>CREW</small></div><div class="page nav nav-hero">
       <nav class="menu" aria-label="Menu principale">
         <a class="lg" href="#shop">Shop</a>
-        <a class="lg" href="#home" data-go="storia">La storia</a>
+        <a class="lg" href="#home" data-go="storia">Chi sono</a>
         <a class="lg" href="#home" data-go="prenota">Prenota</a>
         <button type="button" class="bag-btn">Preselezione (<span class="n">0</span>)</button>
       </nav>
     </div></div>
     <div class="foot page">
-      <div class="bar"><a class="ul" href="#home" data-go="nuovi">Entra nello shop</a><span aria-hidden="true"><i id="progress"></i></span></div>
+      <div class="bar"><a class="ul" href="#home" data-go="drop">Entra nello shop</a><span aria-hidden="true"><i id="progress"></i></span></div>
     </div>
   </div>
 
 
-  <section id="nuovi" class="page">
-    <h2 class="t-section head">Nuovi arrivi</h2>
+  <section id="drop" class="page">
+    <div class="drop-head">
+      <h2 class="t-section">New drop</h2>
+      <p>Lupetti manica lunga, in tutti i colori del mondo. <span class="todo">[tema del drop]</span></p>
+    </div>
     <div class="grid" id="new-grid"></div>
-    <div class="more"><a class="ul" href="#shop">Vedi tutti i capi</a></div>
+    <div class="more"><a class="ul" href="#shop">Vedi tutto l'abbigliamento</a></div>
   </section>
 
   <section id="categorie">
@@ -419,28 +441,13 @@ body { font-stretch: 125%; background: linear-gradient(180deg, #eef0f2 0%, #e2e4
     </div>
   </section>
 
-  <section id="drop" class="page">
-    <h2 class="t-display head">New drop<br>Lupetti manica lunga</h2>
-    <div class="collage">
-      <a class="big" href="#maglieria">
-        <div class="ph dark"><span class="what">Foto verticale: ragazzo con lupetto, testa bassa</span></div>
-        <div class="txt">
-          <p>In tutti i colori del mondo. Il drop della settimana è in showroom: preselezionalo e lo provi al tuo appuntamento.</p>
-          <span class="ul">Scopri il drop</span>
-        </div>
-      </a>
-      <div class="side">
-        <div class="row1"><div class="ph"><span class="what">Lupetti piegati, tutti i colori</span></div><div></div></div>
-        <div class="wide"><div class="ph"><span class="what">Dettaglio: collo e maglia del lupetto</span></div></div>
-      </div>
-    </div>
-  </section>
+
 
   <section id="storia" class="page">
     <div class="about">
       <div class="about-ph"><div class="ph dark"><span class="what">Foto: Luca in showroom, ritratto in bianco e nero</span></div></div>
       <div class="about-txt">
-        <small class="eyebrow">La storia</small>
+        <small class="eyebrow">Chi sono</small>
         <h2 class="t-display">Prima delle persone,<br>poi dei vestiti.</h2>
         <p><span class="todo">[Come ha iniziato Luca: da chiedere a lui, due o tre frasi]</span></p>
         <p>Da tre anni, con yourinstashopping, Luca veste i suoi clienti in uno showroom privato, solo su appuntamento. Con il suo socio gira le fiere di Milano per scegliere i capi, e qui li fa provare uno per uno.</p>
@@ -461,8 +468,8 @@ body { font-stretch: 125%; background: linear-gradient(180deg, #eef0f2 0%, #e2e4
 
   <div class="craft" id="sartoria">
     <div class="craft-media"><div class="ph dark"><span class="what">Video: la macchina da cucire della sartoria, mani che fanno un orlo. In loop, senza audio</span></div><span class="play" aria-hidden="true"></span></div>
-    <div class="loc"><span>Sartoria LDL</span><span>Fatto a mano</span></div>
-    <h2>Ogni orlo,<br>fatto a mano.</h2>
+    <div class="loc"><span>Sartoria inclusa</span><span>Fatto a mano</span></div>
+    <h2>Sartoria inclusa.<br>Ogni orlo, fatto a mano.</h2>
   </div>
 
   <section id="prenota" class="page book">
@@ -520,18 +527,18 @@ body { font-stretch: 125%; background: linear-gradient(180deg, #eef0f2 0%, #e2e4
       <h4>Shop</h4>
       <a href="#shop">Abbigliamento</a>
       <a href="#accessori">Accessori</a>
-      <a href="#home" data-go="drop">Nuovo drop</a>
+      <a href="#home" data-go="drop">New drop</a>
     </div>
     <div class="f-col">
       <h4>Aiuto</h4>
       <a href="#home" data-go="prenota">Prenota</a>
-      <a href="#home" data-go="sartoria">Sartoria</a>
+      <a href="#home" data-go="sartoria">Sartoria inclusa</a>
       <a href="#home" data-go="prenota">Garanzia sul pezzo</a>
       <a href="#home" data-go="prenota">Spedizioni <span style="opacity:.6">[da confermare]</span></a>
     </div>
     <div class="f-col">
       <h4>LDL Crew</h4>
-      <a href="#home" data-go="storia">Chi è Luca</a>
+      <a href="#home" data-go="storia">Chi sono</a>
       <a href="#home" data-go="look">Condividi il tuo look</a>
     </div>
   </div>
@@ -577,7 +584,7 @@ function card(key, label, isNew) {
     <div class="info"><div>${label} <span class="todo">[nome]</span></div><div class="p">[prezzo] €</div></div></article>`;
 }
 
-$("#new-grid").innerHTML = ["Lupetto", "Panta fondo ampio", "Bomber", "Camicione over"].map((n, i) => card("new" + i, n, true)).join("");
+$("#new-grid").innerHTML = ["Lupetto", "Lupetto", "Lupetto", "Lupetto", "Panta fondo ampio", "Bomber", "Camicione over", "Felpa"].map((n, i) => card("new" + i, n, true)).join("");
 
 // galleria look: segnaposto finche' non arrivano le foto vere dei clienti
 const IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>';
@@ -594,15 +601,14 @@ function drawer(level, id) {
   let h = "";
   if (level === 0) {
     h = `<ul class="dlist page">
-      <li><a class="strong" href="#home" data-go="nuovi">Nuovi arrivi</a></li>
       <li><button type="button" class="strong" data-dl="1">Abbigliamento ${CHEV}</button></li>
       <li><button type="button" class="strong" data-dl="2" data-id="accessori">Accessori ${CHEV}</button></li>
-      <li><a href="#home" data-go="drop">New drop</a></li>
+      <li><a class="strong" href="#home" data-go="drop">New drop</a></li>
     </ul>
     <ul class="dlist small page">
-      <li><a href="#home" data-go="storia">La storia di Luca</a></li>
+      <li><a href="#home" data-go="storia">Chi sono</a></li>
       <li><a href="#home" data-go="look">Condividi il tuo look</a></li>
-      <li><a href="#home" data-go="sartoria">Sartoria</a></li>
+      <li><a href="#home" data-go="sartoria">Sartoria inclusa</a></li>
       <li><a href="#home" data-go="prenota">Prenota l'appuntamento</a></li>
       <li><a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></li>
       <li><a href="https://www.instagram.com/luca_di_laura/" target="_blank" rel="noopener">Instagram</a></li>
@@ -682,11 +688,9 @@ function navState() {
   $("#fixed-nav").classList.toggle("in-shop", inShop);
   // colore delle barre di Safari: scuro sopra il video, bianco nel resto del sito
   const dark = !inShop && heroBottom > 64;
-  const tc = dark ? "#0b0b0c" : "#eceef0";
+  const tc = "#0c0d0f";
   const m = document.getElementById("theme-color");
   if (m && m.content !== tc) m.content = tc;
-  document.documentElement.style.background = tc;
-  document.body.style.background = tc;
 }
 
 function updateBag() {
