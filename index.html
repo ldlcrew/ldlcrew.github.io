@@ -109,6 +109,10 @@ section { padding-top: var(--section); }
 .drop-head { display: grid; gap: 6px; padding-bottom: 20px; }
 .drop-head p { margin: 0; color: var(--muted); }
 
+.info .info-body { display: grid; gap: 14px; max-width: 640px; padding-bottom: 30px; }
+.info .info-body p { margin: 0; color: #c3c6cc; font-size: 16px; line-height: 1.55; }
+.info .info-cta { max-width: 520px; }
+
 /* foto mancanti */
 .ph { position: relative; display: block; width: 100%; background: var(--ph); overflow: hidden; }
 .ph::after { content: "?"; position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--serif); font-size: 64px; color: rgb(255 255 255 / .1); }
@@ -384,7 +388,7 @@ body { font-stretch: 125%; background:
 /* brand e servizi */
 .brands { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
 @media (max-width: 767px) { .brands { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.brand { aspect-ratio: 3 / 2; display: grid; place-items: center; border: 1px solid var(--line); background: linear-gradient(160deg, #17191c, #101113); color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.brand { aspect-ratio: 5 / 2; text-align: center; padding: 0 8px; display: grid; place-items: center; border: 1px solid var(--line); background: linear-gradient(160deg, #17191c, #101113); color: #e3e5e8; font-family: var(--serif); font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
 .servizi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
 @media (max-width: 900px) { .servizi { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .servizi { grid-template-columns: 1fr; } }
@@ -429,6 +433,8 @@ body { font-stretch: 125%; background:
   background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g1%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2381d8d0%22%20stop-opacity%3D%220%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23ffffff%22/%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%2381d8d0%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2381d8d0%22%20stop-opacity%3D%220%22/%3E%3C/linearGradient%3E%3Cfilter%20id%3D%22b%22%20x%3D%22-50%25%22%20y%3D%22-50%25%22%20width%3D%22200%25%22%20height%3D%22200%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22/%3E%3C/filter%3E%3C/defs%3E%3Cpath%20d%3D%22M%20-20%20250%20C%20110%20215%20230%20125%20330%20-20%22%20fill%3D%22none%22%20stroke%3D%22%2340d6c8%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%2216%22%20filter%3D%22url%28%23b%29%22/%3E%3Cpath%20d%3D%22M%20-20%20250%20C%20110%20215%20230%20125%20330%20-20%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g1%29%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M%20-20%20280%20C%20130%20240%20255%20145%20365%20-20%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g1%29%22%20stroke-opacity%3D%22.45%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") left -10px top -10px / 380px 285px no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g2%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2381d8d0%22%20stop-opacity%3D%220%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23ffffff%22/%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%2381d8d0%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2381d8d0%22%20stop-opacity%3D%220%22/%3E%3C/linearGradient%3E%3Cfilter%20id%3D%22b%22%20x%3D%22-50%25%22%20y%3D%22-50%25%22%20width%3D%22200%25%22%20height%3D%22200%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22/%3E%3C/filter%3E%3C/defs%3E%3Cpath%20d%3D%22M%20420%2040%20C%20300%2085%20170%20180%2080%20320%22%20fill%3D%22none%22%20stroke%3D%22%2340d6c8%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%2216%22%20filter%3D%22url%28%23b%29%22/%3E%3Cpath%20d%3D%22M%20420%2040%20C%20300%2085%20170%20180%2080%20320%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g2%29%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M%20420%2075%20C%20315%20115%20200%20205%20125%20320%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g2%29%22%20stroke-opacity%3D%22.45%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") right -10px top 470px / 380px 285px no-repeat !important; }
 .drawer::before { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g1%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2381d8d0%22%20stop-opacity%3D%220%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23ffffff%22/%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%2381d8d0%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2381d8d0%22%20stop-opacity%3D%220%22/%3E%3C/linearGradient%3E%3Cfilter%20id%3D%22b%22%20x%3D%22-50%25%22%20y%3D%22-50%25%22%20width%3D%22200%25%22%20height%3D%22200%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22/%3E%3C/filter%3E%3C/defs%3E%3Cpath%20d%3D%22M%20-20%20250%20C%20110%20215%20230%20125%20330%20-20%22%20fill%3D%22none%22%20stroke%3D%22%2340d6c8%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%2216%22%20filter%3D%22url%28%23b%29%22/%3E%3Cpath%20d%3D%22M%20-20%20250%20C%20110%20215%20230%20125%20330%20-20%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g1%29%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M%20-20%20280%20C%20130%20240%20255%20145%20365%20-20%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g1%29%22%20stroke-opacity%3D%22.45%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") left -10px top -10px / 380px 285px no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20300%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g2%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2381d8d0%22%20stop-opacity%3D%220%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23ffffff%22/%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%2381d8d0%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2381d8d0%22%20stop-opacity%3D%220%22/%3E%3C/linearGradient%3E%3Cfilter%20id%3D%22b%22%20x%3D%22-50%25%22%20y%3D%22-50%25%22%20width%3D%22200%25%22%20height%3D%22200%25%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22/%3E%3C/filter%3E%3C/defs%3E%3Cpath%20d%3D%22M%20420%2040%20C%20300%2085%20170%20180%2080%20320%22%20fill%3D%22none%22%20stroke%3D%22%2340d6c8%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%2216%22%20filter%3D%22url%28%23b%29%22/%3E%3Cpath%20d%3D%22M%20420%2040%20C%20300%2085%20170%20180%2080%20320%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g2%29%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M%20420%2075%20C%20315%20115%20200%20205%20125%20320%22%20fill%3D%22none%22%20stroke%3D%22url%28%23g2%29%22%20stroke-opacity%3D%22.45%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") right -10px bottom -40px / 380px 285px no-repeat !important; }
 .book::after, .shop::after, .drawer::after { display: none !important; }
+
+.book::before { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent); }
 </style>
 </head>
 <body>
@@ -503,7 +509,7 @@ body { font-stretch: 125%; background:
       <h2 class="t-section">I nostri brand</h2>
       <p>Siamo multibrand: scegliamo i capi da tanti marchi diversi, per darti il meglio di ogni stile.</p>
     </div>
-    <div class="brands"><div class="brand"><span>[brand 1]</span></div><div class="brand"><span>[brand 2]</span></div><div class="brand"><span>[brand 3]</span></div><div class="brand"><span>[brand 4]</span></div><div class="brand"><span>[brand 5]</span></div><div class="brand"><span>[brand 6]</span></div><div class="brand"><span>[brand 7]</span></div><div class="brand"><span>[brand 8]</span></div></div>
+    <div class="brands"><div class="brand"><span>Gianni Lupo</span></div><div class="brand"><span>Antony Morato</span></div><div class="brand"><span>Imperial</span></div><div class="brand"><span>Squad</span></div><div class="brand"><span>Telamira</span></div><div class="brand"><span>Seinse</span></div><div class="brand"><span>Present Day</span></div><div class="brand"><span>Tokyo Couture</span></div><div class="brand"><span>New Job Brand</span></div><div class="brand"><span>Duca</span></div><div class="brand"><span>Jestwest</span></div><div class="brand"><span>Adon</span></div><div class="brand"><span>Icon</span></div><div class="brand"><span>Sprayground</span></div><div class="brand"><span>D-International</span></div><div class="brand"><span>The Brothers</span></div></div>
   </section>
 
   <section id="storia" class="page">
@@ -513,7 +519,7 @@ body { font-stretch: 125%; background:
         <small class="eyebrow">Chi sono</small>
         <h2 class="t-display">Prima delle persone,<br>poi dei vestiti.</h2>
         <p><span class="todo">[Come ha iniziato Luca: da chiedere a lui, due o tre frasi]</span></p>
-        <p>Da tre anni, con yourinstashopping, Luca veste i suoi clienti in uno showroom privato, solo su appuntamento. Con il suo socio gira le fiere di Milano per scegliere i capi, e qui li fa provare uno per uno.</p>
+        <p>Da tre anni Luca veste i suoi clienti in uno showroom privato, solo su appuntamento. Con il suo socio gira le fiere di Milano per scegliere i capi, e qui li fa provare uno per uno.</p>
         <p>Quando nessuno voleva il pantalone a fondo ampio, lo chiamavano "il pigiamino". Lui ci ha creduto lo stesso. Quattro mesi dopo lo chiedevano tutti.</p>
         <blockquote>"Sono un pesciolino in un mare di squali. Non posso battere le grandi catene sul prezzo, ma posso batterle nel rapporto con le persone."</blockquote>
         <span class="sign">Luca Di Laura</span>
@@ -534,19 +540,6 @@ body { font-stretch: 125%; background:
     <div class="loc"><span>Sartoria inclusa</span><span>Fatto a mano</span></div>
     <h2>Sartoria inclusa.<br>Ogni orlo, fatto a mano.</h2>
   </div>
-
-  <section id="servizi" class="page">
-    <div class="drop-head">
-      <h2 class="t-section">Compri tranquillo</h2>
-      <p>Quello che è incluso quando compri da LDL Crew.</p>
-    </div>
-    <div class="servizi">
-      <article class="serv" id="spedizione"><h3>Spedizione inclusa</h3><p>La spedizione la paghiamo noi, non è a carico tuo.</p><p class="todo">[dettagli da Luca]</p></article>
-      <article class="serv" id="resi"><h3>Resi</h3><p>Hai cambiato idea, o il capo ha un difetto? Entro una settimana dall'acquisto lo cambi, come in negozio.</p><p class="todo">[dettagli da Luca]</p></article>
-      <article class="serv" id="garanzia"><h3>Garanzia sul prodotto</h3><p>Se dopo qualche mese un capo ha un problema, per esempio si restringe al lavaggio, scrivici. Te lo cambiamo con lo stesso articolo, oppure usi quello che hai speso per un altro capo. Non perdi soldi: al resto pensiamo noi con l'azienda.</p><p class="todo">[dettagli da Luca]</p></article>
-      <article class="serv"><h3>Sartoria inclusa</h3><p>Orli e aggiusti per sistemarti il capo addosso, senza costi in più.</p></article>
-    </div>
-  </section>
 
   <section id="prenota" class="page book">
     <div class="book-grid">
@@ -570,11 +563,20 @@ body { font-stretch: 125%; background:
           <div><dt>WhatsApp</dt><dd><span class="todo">[numero]</span></dd></div>
           <div><dt>Telefono</dt><dd><span class="todo">[numero]</span></dd></div>
           <div><dt>Email</dt><dd><span class="todo">[email]</span></dd></div>
-          <div><dt>Instagram</dt><dd><a class="ul" href="https://www.instagram.com/luca_di_laura/" target="_blank" rel="noopener">@luca_di_laura</a> · <a class="ul" href="https://www.instagram.com/yourinstashopping/" target="_blank" rel="noopener">@yourinstashopping</a></dd></div>
+          <div><dt>Instagram</dt><dd><a class="ul" href="https://www.instagram.com/luca_di_laura/" target="_blank" rel="noopener">@luca_di_laura</a></dd></div>
         </dl>
       </div>
     </div>
   </section>
+</main>
+
+<main id="info-view" hidden>
+  <div class="page shop info">
+    <div class="crumbs"><a href="#home">Home</a> / <span id="info-crumb"></span></div>
+    <h1 id="info-title"></h1>
+    <div class="info-body" id="info-body"></div>
+    <a class="wa-btn info-cta" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Scrivici su WhatsApp</span><i aria-hidden="true">→</i></a>
+  </div>
 </main>
 
 <main id="shop-view" hidden>
@@ -611,9 +613,9 @@ body { font-stretch: 125%; background:
       <h4>Aiuto</h4>
       <a href="#home" data-go="prenota">Prenota</a>
       <a href="#home" data-go="sartoria">Sartoria inclusa</a>
-      <a href="#home" data-go="garanzia">Garanzia sul prodotto</a>
-      <a href="#home" data-go="resi">Resi</a>
-      <a href="#home" data-go="spedizione">Spedizione inclusa</a>
+      <a href="#garanzia">Garanzia sul prodotto</a>
+      <a href="#resi">Resi</a>
+      <a href="#spedizione">Spedizione inclusa</a>
     </div>
     <div class="f-col">
       <h4>LDL Crew</h4>
@@ -623,7 +625,7 @@ body { font-stretch: 125%; background:
   </div>
   <div class="page f-bot">
     <div>
-      <p><a href="https://www.instagram.com/luca_di_laura/" target="_blank" rel="noopener">Instagram</a><a href="https://www.instagram.com/yourinstashopping/" target="_blank" rel="noopener">Showroom</a><a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></p>
+      <p><a href="https://www.instagram.com/luca_di_laura/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></p>
       <p><span>Privacy policy</span><span>Cookie policy</span></p>
     </div>
     <span>© LDL Crew 2026 · Bozza</span>
@@ -645,10 +647,11 @@ body { font-stretch: 125%; background:
 <script>
 const CLOTHES = [
   { id: "capispalla", name: "Capispalla", subs: ["Chiodi", "Piumini", "Jacket", "Bomber", "Cappotti"] },
-  { id: "abiti", name: "Abiti", subs: ["Abiti sartoriali", "Abiti over", "Coordinati lunghi"] },
+  { id: "abiti", name: "Abiti", subs: ["Abiti sartoriali", "Abiti over"] },
+  { id: "coordinati", name: "Coordinati lunghi", subs: ["Coordinati lunghi"] },
   { id: "pantaloni", name: "Pantaloni", subs: ["Panta sartoriali", "Panta fondo ampio", "Panta Japan fit", "Panta cargo", "Panta jogger", "Denim"] },
   { id: "camicie", name: "Camicie", subs: ["Camicie", "Camicioni over"] },
-  { id: "maglieria", name: "Maglieria", subs: ["Lupetti", "Dolce vita", "Polo maniche lunghe"] },
+  { id: "maglieria", name: "Maglieria", subs: ["Maglioni", "Lupetti", "Dolce vita", "Polo maniche lunghe"] },
   { id: "tshirt", name: "T-shirt", subs: ["T-shirt", "T-shirt over"] },
   { id: "felpe-tute", name: "Felpe e tute", subs: ["Felpe", "Tuta", "Panta tuta"] }
 ];
@@ -687,19 +690,23 @@ function drawer(level, id) {
     <ul class="dlist small page">
       <li><a href="#home" data-go="storia">Chi sono</a></li>
       <li><a href="#home" data-go="brand">I nostri brand</a></li>
-      <li><a href="#home" data-go="look">Condividi il tuo look</a></li>
       <li><a href="#home" data-go="sartoria">Sartoria inclusa</a></li>
-      <li><a href="#home" data-go="spedizione">Spedizione inclusa</a></li>
-      <li><a href="#home" data-go="resi">Resi</a></li>
-      <li><a href="#home" data-go="garanzia">Garanzia sul prodotto</a></li>
       <li><a href="https://wa.me/" target="_blank" rel="noopener">Prenota su WhatsApp</a></li>
+      <li><a href="#home" data-go="look">Condividi il tuo look</a></li>
+    </ul>
+    <ul class="dlist small page">
+      <li><a href="#spedizione">Spedizione inclusa</a></li>
+      <li><a href="#garanzia">Garanzia sul prodotto</a></li>
+      <li><a href="#resi">Resi</a></li>
+    </ul>
+    <ul class="dlist small page">
       <li><a href="https://www.instagram.com/luca_di_laura/" target="_blank" rel="noopener">Instagram</a></li>
       <li><a href="#home" data-go="contatti">Contatti</a></li>
     </ul>`;
   } else if (level === 1) {
     h = `<div class="dhead page"><button type="button" data-dl="0">${BACK} <span>Abbigliamento</span></button></div>
     <ul class="dlist page"><li><a class="all" href="#shop">Vedi tutto</a></li>` +
-      CLOTHES.map(c => `<li><button type="button" data-dl="2" data-id="${c.id}">${c.name} ${CHEV}</button></li>`).join("") + `</ul>`;
+      CLOTHES.map(c => c.subs.length === 1 ? `<li><a href="#${c.id}">${c.name}</a></li>` : `<li><button type="button" data-dl="2" data-id="${c.id}">${c.name} ${CHEV}</button></li>`).join("") + `</ul>`;
   } else {
     const col = id === "accessori" ? ACC : CLOTHES.find(c => c.id === id);
     h = `<div class="dhead page"><button type="button" data-dl="${id === "accessori" ? 0 : 1}">${BACK} <span>${col.name}</span></button></div>
@@ -726,11 +733,12 @@ function tile(attr, name, count) {
 }
 function renderShop(isAcc) {
   const col = isAcc ? ACC : CLOTHES.find(c => c.id === l1);
+  if (col && col.subs.length === 1) l2 = col.subs[0];
   const crumbs = ['<a href="#home">Home</a>'];
   if (!col) {
     crumbs.push("<span>Abbigliamento</span>");
     $("#shop-title").textContent = "Abbigliamento";
-    $("#tiles").innerHTML = CLOTHES.map(c => tile(`data-l1="${c.id}"`, c.name, c.subs.length)).join("") +
+    $("#tiles").innerHTML = CLOTHES.map(c => tile(`data-l1="${c.id}"`, c.name, c.subs.length > 1 ? c.subs.length : "")).join("") +
       tile('data-acc="1"', ACC.name, ACC.subs.length);
     $("#tiles").hidden = false;
     $("#shop-grid").innerHTML = "";
@@ -744,7 +752,8 @@ function renderShop(isAcc) {
       col.subs.flatMap(s => Array.from({ length: 2 }, (_, i) => card(col.id + s + i, s))).join("");
   } else {
     if (!isAcc) crumbs.push('<a href="#shop">Abbigliamento</a>');
-    crumbs.push(`<a href="#${col.id}" data-back="1">${col.name}</a>`, `<span>${l2}</span>`);
+    if (col.subs.length > 1) crumbs.push(`<a href="#${col.id}" data-back="1">${col.name}</a>`);
+    crumbs.push(`<span>${l2}</span>`);
     $("#shop-title").textContent = l2;
     $("#tiles").hidden = true;
     $("#shop-grid").innerHTML = Array.from({ length: 8 }, (_, i) => card(col.id + l2 + i, l2)).join("");
@@ -752,20 +761,29 @@ function renderShop(isAcc) {
   $("#crumbs").innerHTML = crumbs.join(" / ");
 }
 
+const INFO = {
+  spedizione: { title: "Spedizione inclusa", text: "<p>La spedizione la paghiamo noi: non è a carico tuo.</p><p class=\"todo\">[Testo completo in arrivo da Luca]</p>" },
+  garanzia: { title: "Garanzia sul prodotto", text: "<p>Se dopo qualche mese un capo ha un problema, per esempio si restringe al lavaggio, scrivici. Te lo cambiamo con lo stesso articolo, oppure usi quello che hai speso per un altro capo. Non perdi soldi: al resto pensiamo noi con l'azienda.</p><p class=\"todo\">[Testo completo in arrivo da Luca]</p>" },
+  resi: { title: "Resi", text: "<p>Hai cambiato idea, o il capo ha un difetto? Entro una settimana dall'acquisto lo cambi, come in negozio.</p><p class=\"todo\">[Testo completo in arrivo da Luca]</p>" }
+};
 function route() {
   const h = location.hash.slice(1);
   const isAcc = h === "accessori";
   const col = CLOTHES.find(c => c.id === h);
+  const info = INFO[h];
   const inShop = h === "shop" || isAcc || !!col;
-  $("#home").hidden = inShop;
+  $("#info-view").hidden = !info;
+  if (info) { $("#info-title").textContent = info.title; $("#info-crumb").textContent = info.title; $("#info-body").innerHTML = info.text; }
+  $("#home").hidden = inShop || !!info;
   $("#shop-view").hidden = !inShop;
   $("#drawer").hidden = true;
+  if (info) window.scrollTo(0, 0);
   if (inShop) { l1 = col ? col.id : "tutto"; l2 = pendingSub || "tutti"; pendingSub = null; renderShop(isAcc); window.scrollTo(0, 0); }
   navState();
 }
 
 function navState() {
-  const inShop = !$("#shop-view").hidden;
+  const inShop = !$("#shop-view").hidden || !$("#info-view").hidden;
   const heroBottom = inShop ? 0 : $("#hero").getBoundingClientRect().bottom;
   $("#fixed-nav").classList.toggle("on", inShop || heroBottom < 64);
   $("#fixed-nav").classList.toggle("in-shop", inShop);
