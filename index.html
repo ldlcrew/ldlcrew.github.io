@@ -451,6 +451,7 @@ body { font-stretch: 125%; background:
 /* barra del video e tasto WhatsApp in Tiffany */
 .hero .foot .bar i { background: #81d8d0 !important; box-shadow: 0 0 8px rgb(64 214 200 / .8); }
 .wa-float { background: linear-gradient(180deg, #9be3dc, #4fcabf) !important; color: #0c0d0f !important; box-shadow: 0 6px 18px rgb(64 214 200 / .35) !important; }
+.info .info-body .info-h { margin: 14px 0 0; font-family: var(--serif); font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: #81d8d0; }
 </style>
 </head>
 <body>
@@ -631,6 +632,7 @@ body { font-stretch: 125%; background:
       <a href="#sartoria">Sartoria inclusa</a>
       <a href="#garanzia">Garanzia sul prodotto</a>
       <a href="#resi">Resi</a>
+      <a href="#exchange">Resi spedizioni</a>
       <a href="#spedizione">Spedizione inclusa</a>
     </div>
     <div class="f-col">
@@ -649,8 +651,8 @@ body { font-stretch: 125%; background:
 </footer>
 
 <div class="bag" id="bag" role="region" aria-label="Preselezione"><div class="page in">
-  <div><p id="bag-text">0 capi preselezionati</p><small>Nella versione vera qui scegli giorno e ora dell'appuntamento.</small></div>
-  <div class="acts"><button type="button" id="bag-clear">Svuota</button><a class="cta" href="#home" data-go="prenota">Prenota l'appuntamento</a></div>
+  <div><p id="bag-text">0 capi preselezionati</p><small>Mandali a Luca su WhatsApp e fissate l'appuntamento.</small></div>
+  <div class="acts"><button type="button" id="bag-clear">Svuota</button><a class="cta" id="bag-wa" href="https://wa.me/393334678099" target="_blank" rel="noopener">Invia su WhatsApp</a></div>
 </div></div>
 
 <a class="wa-float" href="https://wa.me/393334678099" target="_blank" rel="noopener" aria-label="Scrivi a Luca su WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></a>
@@ -676,11 +678,12 @@ const SHOES = { id: "scarpe", name: "Scarpe", subs: ["Scarpe"] };
 const EXTRA = { accessori: ACC, scarpe: SHOES };
 const $ = (s) => document.querySelector(s);
 const picked = new Set();
+const pickedInfo = new Map();
 
 function card(key, label, isNew) {
   const on = picked.has(key);
   return `<article class="prod"><div class="ph">${isNew ? '<span class="new">New</span>' : ""}<span class="what">Foto: ${label.toLowerCase()}, figura intera su fondo chiaro</span>
-    <button class="pick" type="button" data-key="${key}" aria-pressed="${on}">${on ? "Preselezionato" : "Preseleziona"}</button></div>
+    <button class="pick" type="button" data-key="${key}" data-label="${label}" aria-pressed="${on}">${on ? "Preselezionato" : "Preseleziona"}</button></div>
     <div class="info"><div>${label} <span class="todo">[nome]</span></div><div class="p">[prezzo] €</div></div></article>`;
 }
 
@@ -717,6 +720,7 @@ function drawer(level, id) {
       <li><a href="#spedizione">Spedizione inclusa</a></li>
       <li><a href="#garanzia">Garanzia sul prodotto</a></li>
       <li><a href="#resi">Resi</a></li>
+      <li><a href="#exchange">Resi spedizioni</a></li>
     </ul>
     <ul class="dlist small page">
       <li><a href="https://www.instagram.com/luca_di_laura/" target="_blank" rel="noopener">Instagram</a></li>
@@ -781,13 +785,40 @@ function renderShop(isAcc) {
 }
 
 const INFO = {
+  exchange: { title: "Resi spedizioni", text: `<p class="lead">Acquistare a distanza, con la sicurezza di avere qualcuno al tuo fianco.</p>
+<p>Sappiamo che acquistare online, soprattutto quando non si ha la possibilità di provare direttamente un capo, può generare qualche dubbio. Per questo abbiamo scelto di offrirti qualcosa in più rispetto a un semplice acquisto online: un'assistenza personale, diretta e dedicata.</p>
+<h3 class="info-h">La scelta della taglia non viene lasciata al caso.</h3>
+<p>Prima del tuo acquisto potrai confrontarti direttamente con noi per individuare la vestibilità più adatta alle tue caratteristiche fisiche.</p>
+<p>Ti accompagneremo nella scelta attraverso un confronto sulle misure, valutando altezza, peso e proporzioni. Se necessario, potremo anche organizzare una videochiamata durante la quale indosserò personalmente il capo di tuo interesse.</p>
+<p>In questo modo avrai un riferimento visivo concreto sulla vestibilità, che potrai confrontare con la tua altezza e il tuo peso, così da individuare con maggiore precisione la taglia più adatta a te.</p>
+<p>Il nostro obiettivo è rendere il tuo acquisto il più consapevole e preciso possibile, anche a distanza.</p>
+<h3 class="info-h">Servizio Exchange: il cambio direttamente a casa tua.</h3>
+<p>Nonostante tutta l'attenzione che dedichiamo alla scelta della taglia, sappiamo che talvolta un capo può vestire diversamente da quanto immaginato oppure semplicemente non rispecchiare le tue aspettative.</p>
+<p>Per questo mettiamo a disposizione il nostro servizio Exchange. Il funzionamento è semplice:</p>
+<ol class="steps-info">
+<li><b>Riponi il capo</b><span>nella sua scatola originale, mantenendolo nelle condizioni in cui lo hai ricevuto, con etichette e confezione integre.</span></li>
+<li><b>Chiudi il pacco</b><span>con un po' di nastro adesivo.</span></li>
+<li><b>Organizziamo noi il ritiro</b><span>tramite corriere.</span></li>
+<li><b>Scambio diretto</b><span>il corriere ti consegnerà il nuovo articolo o la nuova taglia e ritirerà il pacco precedente, riportandolo presso la nostra sede.</span></li>
+</ol>
+<p>Uno scambio diretto, senza complicazioni e senza doverti occupare personalmente di organizzare una nuova spedizione.</p>
+<p>Vogliamo che tu sia soddisfatto della tua scelta. Se qualcosa non dovesse essere come te lo aspettavi, ci siamo noi a trovare la soluzione.</p>
+<p>Perché per noi il servizio non finisce quando ricevi il tuo ordine.</p>
+<p class="sign">Tu scegli con fiducia. Al resto pensiamo noi.</p>` },
+  resi: { title: "Resi", text: `<p class="lead">Il cambio, come in negozio.</p>
+<p>Hai cambiato idea o il capo non ti convince? Puoi cambiarlo con un altro articolo o un'altra taglia entro <span class="todo">[un mese]</span> dall'acquisto.</p>
+<p>Il capo deve essere nelle condizioni in cui lo hai ricevuto, con etichette e confezione integre.</p>
+<p><span class="todo">[Testo completo in arrivo da Luca]</span></p>` },
   sartoria: { title: "Sartoria inclusa", text: `<p class="lead">La vestibilità perfetta, senza pensieri.</p>
 <p>Ci prendiamo cura di ogni dettaglio. Se il capo necessita di modifiche sartoriali, ce ne occupiamo direttamente noi, senza costi aggiuntivi per il cliente.</p>
 <p>Il capo rimarrà presso di noi e sarà affidato alla nostra sartoria, senza che tu debba occuparti di spostamenti o consegne.</p>
 <p>A lavorazione ultimata, ti ricontatteremo per fissare un appuntamento dedicato al Fit Check, durante il quale verificheremo insieme il risultato. Se saranno necessari ulteriori accorgimenti, seguiremo nuovamente la lavorazione fino a raggiungere la vestibilità desiderata.</p>
 <p>Perché per noi il servizio non termina con l'acquisto, ma con la tua piena soddisfazione.</p>
 <p class="sign">LDL Crew.</p>` },
-  spedizione: { title: "Spedizione inclusa", text: "<p>La spedizione la paghiamo noi: non è a carico tuo.</p><p class=\"todo\">[Testo completo in arrivo da Luca]</p>" },
+  spedizione: { title: "Spedizione inclusa", text: `<p class="lead">Spedizione gratuita in tutta Italia.</p>
+<p>Spediamo in tutta Italia e la spedizione è sempre gratuita.</p>
+<p>È il nostro modo di ringraziare chi ci sceglie, indipendentemente dalla città in cui si trova.</p>
+<p>Crediamo che la distanza geografica non debba rappresentare un limite e che ogni cliente debba poter ricevere la stessa attenzione, disponibilità e cura, ovunque si trovi.</p>` },
   garanzia: { title: "Garanzia sul prodotto", text: `<p class="lead">La nostra garanzia: la fiducia non ha una scadenza.</p>
 <p>Per noi, vendere un prodotto non significa semplicemente concludere un acquisto. Significa assumersi una responsabilità nei confronti di chi ha scelto di darci fiducia.</p>
 <p>Sappiamo che dietro ogni acquisto ci sono tempo, attenzione, aspettative e un investimento economico. Per questo crediamo che il nostro rapporto con il cliente non debba terminare nel momento in cui il prodotto viene consegnato.</p>
@@ -834,6 +865,9 @@ function updateBag() {
   document.querySelectorAll(".bag-btn .n").forEach(e => e.textContent = n);
   $("#bag-text").textContent = n === 1 ? "1 capo preselezionato" : `${n} capi preselezionati`;
   $("#bag").classList.toggle("on", n > 0);
+  const lines = [...pickedInfo.values()].map((l, i) => `${i + 1}. ${l}`);
+  const msg = `Ciao Luca! Ho preselezionato questi capi dal sito:\n${lines.join("\n")}\n\nVorrei fissare un appuntamento per provarli.`;
+  $("#bag-wa").href = "https://wa.me/393334678099?text=" + encodeURIComponent(msg);
 }
 
 function goTo(id) {
@@ -843,7 +877,7 @@ function goTo(id) {
 
 document.addEventListener("click", (e) => {
   const pk = e.target.closest(".pick");
-  if (pk) { const k = pk.dataset.key; picked.has(k) ? picked.delete(k) : picked.add(k);
+  if (pk) { const k = pk.dataset.key; if (picked.has(k)) { picked.delete(k); pickedInfo.delete(k); } else { picked.add(k); pickedInfo.set(k, pk.dataset.label || "Capo"); }
     pk.setAttribute("aria-pressed", picked.has(k)); pk.textContent = picked.has(k) ? "Preselezionato" : "Preseleziona"; updateBag(); return; }
   const a = e.target.closest("[data-l1]");
   if (a) { location.hash = a.dataset.l1; return; }
@@ -859,7 +893,7 @@ document.addEventListener("click", (e) => {
   if (d) { $("#drawer").hidden = d.dataset.drawer !== "open"; return; }
   if (e.target.closest(".bag-btn") && picked.size) $("#bag").classList.add("on");
 });
-$("#bag-clear").addEventListener("click", () => { picked.clear();
+$("#bag-clear").addEventListener("click", () => { picked.clear(); pickedInfo.clear();
   document.querySelectorAll(".pick").forEach(b => { b.setAttribute("aria-pressed", "false"); b.textContent = "Preseleziona"; }); updateBag(); });
 $("#f-form").addEventListener("submit", (e) => { e.preventDefault(); $("#f-msg").textContent = "Nella versione vera il numero entra nella lista broadcast di Luca."; });
 
