@@ -113,6 +113,15 @@ section { padding-top: var(--section); }
 .info .info-body p { margin: 0; color: #c3c6cc; font-size: 16px; line-height: 1.55; }
 .info .info-cta { max-width: 520px; }
 
+.info .info-body .lead { font-size: 19px; color: #f2f3f5; }
+.info .info-body .sign { color: #81d8d0; font-weight: 500; letter-spacing: .02em; }
+.steps-info { list-style: none; margin: 6px 0; padding: 0; counter-reset: s; display: grid; }
+.steps-info li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 2px 0; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.steps-info li:first-child { border-top: 1px solid var(--line); }
+.steps-info li::before { content: counter(s); grid-row: span 2; font-family: var(--serif); font-size: 20px; color: #81d8d0; line-height: 1.2; }
+.steps-info b { font-weight: 500; color: #f2f3f5; font-size: 16px; }
+.steps-info span { color: #c3c6cc; font-size: 15px; }
+
 /* foto mancanti */
 .ph { position: relative; display: block; width: 100%; background: var(--ph); overflow: hidden; }
 .ph::after { content: "?"; position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--serif); font-size: 64px; color: rgb(255 255 255 / .1); }
@@ -435,6 +444,13 @@ body { font-stretch: 125%; background:
 .book::after, .shop::after, .drawer::after { display: none !important; }
 
 .book::before { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent); }
+
+/* home in bianco e nero: solo CREW in Tiffany */
+.hero-logo small { color: #81d8d0; }
+.hero .foot .bar a { text-decoration: none; }
+/* barra del video e tasto WhatsApp in Tiffany */
+.hero .foot .bar i { background: #81d8d0 !important; box-shadow: 0 0 8px rgb(64 214 200 / .8); }
+.wa-float { background: linear-gradient(180deg, #9be3dc, #4fcabf) !important; color: #0c0d0f !important; box-shadow: 0 6px 18px rgb(64 214 200 / .35) !important; }
 </style>
 </head>
 <body>
@@ -509,7 +525,7 @@ body { font-stretch: 125%; background:
       <h2 class="t-section">I nostri brand</h2>
       <p>Siamo multibrand: scegliamo i capi da tanti marchi diversi, per darti il meglio di ogni stile.</p>
     </div>
-    <div class="brands"><div class="brand"><span>Gianni Lupo</span></div><div class="brand"><span>Antony Morato</span></div><div class="brand"><span>Imperial</span></div><div class="brand"><span>Squad</span></div><div class="brand"><span>Telamira</span></div><div class="brand"><span>Seinse</span></div><div class="brand"><span>Present Day</span></div><div class="brand"><span>Tokyo Couture</span></div><div class="brand"><span>New Job Brand</span></div><div class="brand"><span>Duca</span></div><div class="brand"><span>Jestwest</span></div><div class="brand"><span>Adon</span></div><div class="brand"><span>Icon</span></div><div class="brand"><span>Sprayground</span></div><div class="brand"><span>D-International</span></div><div class="brand"><span>The Brothers</span></div></div>
+    <div class="brands"><div class="brand"><span>Gianni Lupo</span></div><div class="brand"><span>Antony Morato</span></div><div class="brand"><span>Imperial</span></div><div class="brand"><span>Squad</span></div><div class="brand"><span>Telamira</span></div><div class="brand"><span>Seinse</span></div><div class="brand"><span>Present Day</span></div><div class="brand"><span>Tokyo Couture</span></div><div class="brand"><span>New Job Brand</span></div><div class="brand"><span>Duca</span></div><div class="brand"><span>Justwest</span></div><div class="brand"><span>Adon</span></div><div class="brand"><span>Icon</span></div><div class="brand"><span>Sprayground</span></div><div class="brand"><span>D-International</span></div><div class="brand"><span>The Brothers</span></div></div>
   </section>
 
   <section id="storia" class="page">
@@ -535,7 +551,7 @@ body { font-stretch: 125%; background:
     <div class="look-row page" id="look-row" tabindex="0" aria-label="Galleria look dei clienti"></div>
   </section>
 
-  <div class="craft" id="sartoria">
+  <div class="craft" id="sartoria-video">
     <div class="craft-media"><div class="ph dark"><span class="what">Video: la macchina da cucire della sartoria, mani che fanno un orlo. In loop, senza audio</span></div><span class="play" aria-hidden="true"></span></div>
     <div class="loc"><span>Sartoria inclusa</span><span>Fatto a mano</span></div>
     <h2>Sartoria inclusa.<br>Ogni orlo, fatto a mano.</h2>
@@ -553,16 +569,15 @@ body { font-stretch: 125%; background:
           <li><span>Scegli giorno e ora</span><small>Un'ora dedicata solo a te.</small></li>
           <li><span>Vieni in showroom</span><small>Provi tutto, compri solo quello che ti sta bene.</small></li>
         </ol>
-        <a class="wa-btn" href="https://wa.me/" target="_blank" rel="noopener">
+        <a class="wa-btn" href="https://wa.me/393334678099" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
           <span>Scrivi su WhatsApp</span>
           <i aria-hidden="true">→</i>
         </a>
         <dl class="book-info" id="contatti">
           <div><dt>Showroom</dt><dd>Privato, solo su appuntamento. L'indirizzo e come arrivare te li mandiamo su WhatsApp quando confermi.</dd></div>
-          <div><dt>WhatsApp</dt><dd><span class="todo">[numero]</span></dd></div>
-          <div><dt>Telefono</dt><dd><span class="todo">[numero]</span></dd></div>
-          <div><dt>Email</dt><dd><span class="todo">[email]</span></dd></div>
+          <div><dt>WhatsApp</dt><dd><a class="ul" href="https://wa.me/393334678099" target="_blank" rel="noopener">333 467 8099</a></dd></div>
+          <div><dt>Email</dt><dd><a class="ul" href="mailto:Lukeandress91@gmail.com">Lukeandress91@gmail.com</a></dd></div>
           <div><dt>Instagram</dt><dd><a class="ul" href="https://www.instagram.com/luca_di_laura/" target="_blank" rel="noopener">@luca_di_laura</a></dd></div>
         </dl>
       </div>
@@ -575,7 +590,7 @@ body { font-stretch: 125%; background:
     <div class="crumbs"><a href="#home">Home</a> / <span id="info-crumb"></span></div>
     <h1 id="info-title"></h1>
     <div class="info-body" id="info-body"></div>
-    <a class="wa-btn info-cta" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Scrivici su WhatsApp</span><i aria-hidden="true">→</i></a>
+    <a class="wa-btn info-cta" href="https://wa.me/393334678099" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Scrivici su WhatsApp</span><i aria-hidden="true">→</i></a>
   </div>
 </main>
 
@@ -606,13 +621,14 @@ body { font-stretch: 125%; background:
     <div class="f-col">
       <h4>Shop</h4>
       <a href="#shop">Abbigliamento</a>
+      <a href="#scarpe">Scarpe</a>
       <a href="#accessori">Accessori</a>
       <a href="#home" data-go="drop">New drop</a>
     </div>
     <div class="f-col">
       <h4>Aiuto</h4>
       <a href="#home" data-go="prenota">Prenota</a>
-      <a href="#home" data-go="sartoria">Sartoria inclusa</a>
+      <a href="#sartoria">Sartoria inclusa</a>
       <a href="#garanzia">Garanzia sul prodotto</a>
       <a href="#resi">Resi</a>
       <a href="#spedizione">Spedizione inclusa</a>
@@ -625,7 +641,7 @@ body { font-stretch: 125%; background:
   </div>
   <div class="page f-bot">
     <div>
-      <p><a href="https://www.instagram.com/luca_di_laura/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></p>
+      <p><a href="https://www.instagram.com/luca_di_laura/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/393334678099" target="_blank" rel="noopener">WhatsApp</a></p>
       <p><span>Privacy policy</span><span>Cookie policy</span></p>
     </div>
     <span>© LDL Crew 2026 · Bozza</span>
@@ -637,7 +653,7 @@ body { font-stretch: 125%; background:
   <div class="acts"><button type="button" id="bag-clear">Svuota</button><a class="cta" href="#home" data-go="prenota">Prenota l'appuntamento</a></div>
 </div></div>
 
-<a class="wa-float" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Scrivi a Luca su WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></a>
+<a class="wa-float" href="https://wa.me/393334678099" target="_blank" rel="noopener" aria-label="Scrivi a Luca su WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></a>
 
 <div class="drawer" id="drawer" hidden>
   <div class="page nav"><button class="burger" type="button" data-drawer="close" style="display:block">Chiudi</button><a class="logo" href="#home" style="grid-column:2"><b>LDL</b><small>CREW</small></a><span></span></div>
@@ -648,14 +664,16 @@ body { font-stretch: 125%; background:
 const CLOTHES = [
   { id: "capispalla", name: "Capispalla", subs: ["Chiodi", "Piumini", "Jacket", "Bomber", "Cappotti"] },
   { id: "abiti", name: "Abiti", subs: ["Abiti sartoriali", "Abiti over"] },
-  { id: "coordinati", name: "Coordinati lunghi", subs: ["Coordinati lunghi"] },
+  { id: "coordinati", name: "Coordinati", subs: ["Coordinati lunghi", "Coordinati corti"] },
   { id: "pantaloni", name: "Pantaloni", subs: ["Panta sartoriali", "Panta fondo ampio", "Panta Japan fit", "Panta cargo", "Panta jogger", "Denim"] },
   { id: "camicie", name: "Camicie", subs: ["Camicie", "Camicioni over"] },
-  { id: "maglieria", name: "Maglieria", subs: ["Maglioni", "Lupetti", "Dolce vita", "Polo maniche lunghe"] },
+  { id: "maglieria", name: "Maglieria", subs: ["Maglioni", "Cardigan", "Lupetti", "Dolce vita", "Polo maniche lunghe", "Polo maniche corte"] },
   { id: "tshirt", name: "T-shirt", subs: ["T-shirt", "T-shirt over"] },
   { id: "felpe-tute", name: "Felpe e tute", subs: ["Felpe", "Tuta", "Panta tuta"] }
 ];
-const ACC = { id: "accessori", name: "Accessori", subs: ["Scarpe", "Occhiali", "Zaini", "Intimo", "Accessori"] };
+const ACC = { id: "accessori", name: "Accessori", subs: ["Occhiali", "Zaini", "Pochette", "Portafogli", "Intimo", "Accessori generali"] };
+const SHOES = { id: "scarpe", name: "Scarpe", subs: ["Scarpe"] };
+const EXTRA = { accessori: ACC, scarpe: SHOES };
 const $ = (s) => document.querySelector(s);
 const picked = new Set();
 
@@ -685,13 +703,14 @@ function drawer(level, id) {
     h = `<ul class="dlist page">
       <li><button type="button" class="strong" data-dl="1"><span class="t">Abbigliamento</span> ${CHEV}</button></li>
       <li><button type="button" class="strong" data-dl="2" data-id="accessori"><span class="t">Accessori</span> ${CHEV}</button></li>
+      <li><a class="strong" href="#scarpe"><span class="t">Scarpe</span></a></li>
       <li><a class="strong" href="#home" data-go="drop"><span class="t">New drop</span></a></li>
     </ul>
     <ul class="dlist small page">
       <li><a href="#home" data-go="storia">Chi sono</a></li>
       <li><a href="#home" data-go="brand">I nostri brand</a></li>
-      <li><a href="#home" data-go="sartoria">Sartoria inclusa</a></li>
-      <li><a href="https://wa.me/" target="_blank" rel="noopener">Prenota su WhatsApp</a></li>
+      <li><a href="#sartoria">Sartoria inclusa</a></li>
+      <li><a href="https://wa.me/393334678099" target="_blank" rel="noopener">Prenota su WhatsApp</a></li>
       <li><a href="#home" data-go="look">Condividi il tuo look</a></li>
     </ul>
     <ul class="dlist small page">
@@ -708,8 +727,8 @@ function drawer(level, id) {
     <ul class="dlist page"><li><a class="all" href="#shop">Vedi tutto</a></li>` +
       CLOTHES.map(c => c.subs.length === 1 ? `<li><a href="#${c.id}">${c.name}</a></li>` : `<li><button type="button" data-dl="2" data-id="${c.id}">${c.name} ${CHEV}</button></li>`).join("") + `</ul>`;
   } else {
-    const col = id === "accessori" ? ACC : CLOTHES.find(c => c.id === id);
-    h = `<div class="dhead page"><button type="button" data-dl="${id === "accessori" ? 0 : 1}">${BACK} <span>${col.name}</span></button></div>
+    const col = EXTRA[id] || CLOTHES.find(c => c.id === id);
+    h = `<div class="dhead page"><button type="button" data-dl="${EXTRA[id] ? 0 : 1}">${BACK} <span>${col.name}</span></button></div>
     <ul class="dlist page"><li><a class="all" href="#${col.id}">Vedi tutto</a></li>` +
       col.subs.map(s => `<li><a href="#${col.id}" data-sub="${s}">${s}</a></li>`).join("") + `</ul>`;
   }
@@ -732,14 +751,14 @@ function tile(attr, name, count) {
   return `<li><button type="button" ${attr}><span>${name}</span>${count ? `<small>${count}</small>` : ""}</button></li>`;
 }
 function renderShop(isAcc) {
-  const col = isAcc ? ACC : CLOTHES.find(c => c.id === l1);
+  const col = isAcc || CLOTHES.find(c => c.id === l1);
   if (col && col.subs.length === 1) l2 = col.subs[0];
   const crumbs = ['<a href="#home">Home</a>'];
   if (!col) {
     crumbs.push("<span>Abbigliamento</span>");
     $("#shop-title").textContent = "Abbigliamento";
     $("#tiles").innerHTML = CLOTHES.map(c => tile(`data-l1="${c.id}"`, c.name, c.subs.length > 1 ? c.subs.length : "")).join("") +
-      tile('data-acc="1"', ACC.name, ACC.subs.length);
+      tile('data-acc="scarpe"', SHOES.name, "") + tile('data-acc="accessori"', ACC.name, ACC.subs.length);
     $("#tiles").hidden = false;
     $("#shop-grid").innerHTML = "";
   } else if (l2 === "tutti") {
@@ -762,13 +781,29 @@ function renderShop(isAcc) {
 }
 
 const INFO = {
+  sartoria: { title: "Sartoria inclusa", text: `<p class="lead">La vestibilità perfetta, senza pensieri.</p>
+<p>Ci prendiamo cura di ogni dettaglio. Se il capo necessita di modifiche sartoriali, ce ne occupiamo direttamente noi, senza costi aggiuntivi per il cliente.</p>
+<p>Il capo rimarrà presso di noi e sarà affidato alla nostra sartoria, senza che tu debba occuparti di spostamenti o consegne.</p>
+<p>A lavorazione ultimata, ti ricontatteremo per fissare un appuntamento dedicato al Fit Check, durante il quale verificheremo insieme il risultato. Se saranno necessari ulteriori accorgimenti, seguiremo nuovamente la lavorazione fino a raggiungere la vestibilità desiderata.</p>
+<p>Perché per noi il servizio non termina con l'acquisto, ma con la tua piena soddisfazione.</p>
+<p class="sign">LDL Crew.</p>` },
   spedizione: { title: "Spedizione inclusa", text: "<p>La spedizione la paghiamo noi: non è a carico tuo.</p><p class=\"todo\">[Testo completo in arrivo da Luca]</p>" },
-  garanzia: { title: "Garanzia sul prodotto", text: "<p>Se dopo qualche mese un capo ha un problema, per esempio si restringe al lavaggio, scrivici. Te lo cambiamo con lo stesso articolo, oppure usi quello che hai speso per un altro capo. Non perdi soldi: al resto pensiamo noi con l'azienda.</p><p class=\"todo\">[Testo completo in arrivo da Luca]</p>" },
+  garanzia: { title: "Garanzia sul prodotto", text: `<p class="lead">La nostra garanzia: la fiducia non ha una scadenza.</p>
+<p>Per noi, vendere un prodotto non significa semplicemente concludere un acquisto. Significa assumersi una responsabilità nei confronti di chi ha scelto di darci fiducia.</p>
+<p>Sappiamo che dietro ogni acquisto ci sono tempo, attenzione, aspettative e un investimento economico. Per questo crediamo che il nostro rapporto con il cliente non debba terminare nel momento in cui il prodotto viene consegnato.</p>
+<p>La nostra attenzione alla qualità parte dalla selezione dei materiali, prosegue durante la produzione e continua anche dopo l'acquisto.</p>
+<p>La nostra garanzia nasce proprio da questo principio: esserci anche nel tempo.</p>
+<p>Se, dopo settimane o mesi di utilizzo, dovessi riscontrare una problematica sul prodotto, nonostante il rispetto delle corrette indicazioni di utilizzo e manutenzione, potrai contattarci.</p>
+<p>Valuteremo attentamente il caso e ti offriremo il supporto necessario, individuando la soluzione più appropriata, che potrà prevedere una riparazione, una sostituzione o un'altra forma di assistenza.</p>
+<p>Naturalmente, la garanzia non copre danni derivanti da utilizzi impropri, lavaggi non conformi alle indicazioni, trattamenti errati o normale usura del prodotto.</p>
+<p>Per noi la qualità non si misura soltanto nel momento in cui ricevi un articolo, ma anche nella capacità di continuare a rispondere della sua qualità nel tempo.</p>
+<p>Siamo profondamente grati a chi ci sceglie, ci sostiene e ripone fiducia nel nostro lavoro.</p>
+<p>Ed è proprio per questo che vogliamo che il tuo investimento sia tutelato e che tu possa acquistare con la consapevolezza di non essere lasciato solo dopo aver effettuato il tuo acquisto.</p>` },
   resi: { title: "Resi", text: "<p>Hai cambiato idea, o il capo ha un difetto? Entro una settimana dall'acquisto lo cambi, come in negozio.</p><p class=\"todo\">[Testo completo in arrivo da Luca]</p>" }
 };
 function route() {
   const h = location.hash.slice(1);
-  const isAcc = h === "accessori";
+  const isAcc = EXTRA[h] || null;
   const col = CLOTHES.find(c => c.id === h);
   const info = INFO[h];
   const inShop = h === "shop" || isAcc || !!col;
@@ -812,11 +847,12 @@ document.addEventListener("click", (e) => {
     pk.setAttribute("aria-pressed", picked.has(k)); pk.textContent = picked.has(k) ? "Preselezionato" : "Preseleziona"; updateBag(); return; }
   const a = e.target.closest("[data-l1]");
   if (a) { location.hash = a.dataset.l1; return; }
-  if (e.target.closest("[data-acc]")) { location.hash = "accessori"; return; }
+  const ac = e.target.closest("[data-acc]");
+  if (ac) { location.hash = ac.dataset.acc; return; }
   const bk = e.target.closest("[data-back]");
-  if (bk && location.hash === bk.getAttribute("href")) { e.preventDefault(); l2 = "tutti"; renderShop(location.hash === "#accessori"); window.scrollTo(0, 0); return; }
+  if (bk && location.hash === bk.getAttribute("href")) { e.preventDefault(); l2 = "tutti"; renderShop(EXTRA[location.hash.slice(1)] || null); window.scrollTo(0, 0); return; }
   const b = e.target.closest("[data-l2]");
-  if (b) { l2 = b.dataset.l2; renderShop(location.hash === "#accessori"); window.scrollTo(0, 0); return; }
+  if (b) { l2 = b.dataset.l2; renderShop(EXTRA[location.hash.slice(1)] || null); window.scrollTo(0, 0); return; }
   const g = e.target.closest("[data-go]");
   if (g) { e.preventDefault(); $("#drawer").hidden = true; goTo(g.dataset.go); return; }
   const d = e.target.closest("[data-drawer]");
