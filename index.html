@@ -122,6 +122,12 @@ section { padding-top: var(--section); }
 .steps-info b { font-weight: 500; color: #f2f3f5; font-size: 16px; }
 .steps-info span { color: #c3c6cc; font-size: 15px; }
 
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin-top: 8px; }
+.gallery .ph { aspect-ratio: 4 / 5; }
+@media (min-width: 900px) { .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.info .info-body { max-width: 900px; }
+.info .info-body p { max-width: 640px; }
+
 /* foto mancanti */
 .ph { position: relative; display: block; width: 100%; background: var(--ph); overflow: hidden; }
 .ph::after { content: "?"; position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--serif); font-size: 64px; color: rgb(255 255 255 / .1); }
@@ -608,6 +614,7 @@ body { font-stretch: 125%; background:
   <div class="page f-top">
     <div class="f-news">
       <h4>Entra nella lista broadcast</h4>
+      <p style="margin:-8px 0 14px"><a class="ul" href="#liste">Come funziona</a></p>
       <form class="f-form" id="f-form">
         <label for="f-phone" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Numero WhatsApp</label>
         <input id="f-phone" type="tel" placeholder="Il tuo numero WhatsApp" autocomplete="tel">
@@ -638,6 +645,8 @@ body { font-stretch: 125%; background:
     <div class="f-col">
       <h4>LDL Crew</h4>
       <a href="#home" data-go="storia">Chi sono</a>
+      <a href="#showroom">Showroom</a>
+      <a href="#liste">Liste broadcast</a>
       <a href="#home" data-go="look">Condividi il tuo look</a>
     </div>
   </div>
@@ -711,9 +720,11 @@ function drawer(level, id) {
     </ul>
     <ul class="dlist small page">
       <li><a href="#home" data-go="storia">Chi sono</a></li>
+      <li><a href="#showroom">Showroom</a></li>
       <li><a href="#home" data-go="brand">I nostri brand</a></li>
       <li><a href="#sartoria">Sartoria inclusa</a></li>
       <li><a href="https://wa.me/393334678099" target="_blank" rel="noopener">Prenota su WhatsApp</a></li>
+      <li><a href="#liste">Liste broadcast</a></li>
       <li><a href="#home" data-go="look">Condividi il tuo look</a></li>
     </ul>
     <ul class="dlist small page">
@@ -785,6 +796,41 @@ function renderShop(isAcc) {
 }
 
 const INFO = {
+  showroom: { title: "Showroom", text: `<p class="lead">Ti aspettiamo in showroom.</p>
+<p>Uno spazio privato, pensato per provare i capi con calma e con attenzione. Si entra solo su appuntamento: ricevo al massimo una o due persone all'ora, per dedicare a ognuno il tempo giusto.</p>
+<p>L'indirizzo e le indicazioni per arrivare te li mandiamo su WhatsApp quando confermi l'appuntamento.</p>
+<div class="gallery"><div class="ph"><span class="what">Foto showroom 1</span></div><div class="ph dark"><span class="what">Foto showroom 2</span></div><div class="ph"><span class="what">Foto showroom 3</span></div><div class="ph dark"><span class="what">Foto showroom 4</span></div><div class="ph"><span class="what">Foto showroom 5</span></div><div class="ph dark"><span class="what">Foto showroom 6</span></div></div>
+<p class="todo">[Foto in arrivo da Luca]</p>` },
+  liste: { title: "Liste broadcast", cta: "Entra nella lista su WhatsApp", wa: "https://wa.me/393334678099?text=Ciao%20Luca%21%20Vorrei%20entrare%20nelle%20liste%20broadcast%20LDL%20Crew.", text: `<p class="lead">Come funzionano le liste broadcast LDL Crew di WhatsApp?</p>
+<p>Le liste broadcast LDL Crew nascono con un obiettivo preciso: rendere la tua esperienza di acquisto più semplice, veloce e completa, permettendoti di monitorare tutti i nuovi arrivi direttamente dal tuo WhatsApp.</p>
+<h3 class="info-h">1. Come si entra nelle liste?</h3>
+<p>Ci scambiamo il numero di telefono e ti inserisco nelle liste broadcast LDL Crew. Non riceverai notifiche di gruppo e il tuo numero non sarà visibile agli altri utenti.</p>
+<p>Per attivare correttamente il servizio, dovrai semplicemente salvare il mio numero nella tua rubrica. È un passaggio fondamentale: senza aver memorizzato il contatto, non potrai ricevere gli aggiornamenti delle liste broadcast.</p>
+<p>Riceverai i DROP pubblicati dal momento in cui entri nella lista: quelli inviati in precedenza non saranno visibili.</p>
+<h3 class="info-h">2. Come funzionano i DROP?</h3>
+<p>Ogni volta che arrivano nuovi capi, riceverai un messaggio direttamente su WhatsApp, accompagnato da foto e video dei prodotti, dettagli dei modelli e contenuti pensati per mostrarti il più possibile ogni articolo.</p>
+<p>In questo modo potrai monitorare in tempo reale gli ultimi arrivi, senza dover continuamente controllare il sito.</p>
+<p>Ogni DROP sarà disponibile anche online sul sito LDL Crew, dove potrai consultare i prodotti e procedere con la tua preselezione.</p>
+<h3 class="info-h">3. Non solo foto e video: hai un contatto diretto con me.</h3>
+<p>Questa è una delle parti più importanti del servizio.</p>
+<p>Non sei davanti al classico sito online dove devi accontentarti delle poche immagini disponibili. Attraverso WhatsApp hai un rapporto diretto con me e puoi chiedermi qualsiasi informazione o dettaglio aggiuntivo.</p>
+<p>Vuoi vedere meglio il tessuto di un pantalone? Un particolare del bottone? La vestibilità sulla caviglia? Vuoi conoscere una misura o semplicemente sapere il prezzo?</p>
+<p>Scrivimi. Ti risponderò personalmente, fornendoti tutto il supporto necessario per valutare al meglio il capo prima di acquistarlo.</p>
+<p>L'obiettivo è permetterti di conoscere un prodotto il più possibile già dal digitale, con un livello di dettaglio e assistenza che difficilmente trovi nei classici e-commerce.</p>
+<h3 class="info-h">4. Dalla preselezione all'esperienza in showroom.</h3>
+<p>Una volta individuati i capi che ti interessano, potrai effettuare la tua preselezione direttamente tramite WhatsApp oppure attraverso il sito.</p>
+<p>A quel punto passeremo all'ultimo step: ci incontreremo in showroom, fissando un appuntamento privato in base alle tue disponibilità.</p>
+<p>Dedico a ogni appuntamento il tempo necessario, ricevendo al massimo una o due persone all'ora. Non mi interessa creare il classico ambiente caotico da negozio, dove tutto avviene velocemente e senza attenzione.</p>
+<p>Voglio che la tua sia un'esperienza.</p>
+<p>Potrai vedere, toccare e provare personalmente i capi che avevi già individuato attraverso le liste broadcast.</p>
+<p>Se ciò che trovi in showroom rispecchia le aspettative che ti eri creato online, potrai procedere con l'acquisto. In caso contrario, nessun problema: sarà per la prossima volta.</p>
+<p>Nessun obbligo di acquisto e nessun impegno economico anticipato.</p>
+<h3 class="info-h">Perché nasce questo servizio?</h3>
+<p>Oggi il tempo è sempre più prezioso. LDL Crew nasce anche per questo: offrirti un sistema comodo, diretto e intelligente per rimanere aggiornato sulle ultime novità.</p>
+<p>Ad oggi, le liste broadcast LDL Crew coinvolgono oltre 1.000 persone.</p>
+<p>Non è semplicemente una lista WhatsApp, ma un modo diverso di vivere lo shopping: monitoraggio digitale, contenuti dettagliati, assistenza personale e un'esperienza privata in showroom.</p>
+<p>Tu monitori, selezioni e scegli. Al resto ci pensiamo insieme.</p>
+<p class="sign">Benvenuto nella LDL Crew.</p>` },
   exchange: { title: "Resi spedizioni", text: `<p class="lead">Acquistare a distanza, con la sicurezza di avere qualcuno al tuo fianco.</p>
 <p>Sappiamo che acquistare online, soprattutto quando non si ha la possibilità di provare direttamente un capo, può generare qualche dubbio. Per questo abbiamo scelto di offrirti qualcosa in più rispetto a un semplice acquisto online: un'assistenza personale, diretta e dedicata.</p>
 <h3 class="info-h">La scelta della taglia non viene lasciata al caso.</h3>
@@ -839,7 +885,7 @@ function route() {
   const info = INFO[h];
   const inShop = h === "shop" || isAcc || !!col;
   $("#info-view").hidden = !info;
-  if (info) { $("#info-title").textContent = info.title; $("#info-crumb").textContent = info.title; $("#info-body").innerHTML = info.text; }
+  if (info) { const cta = $(".info-cta"); cta.querySelector("span").textContent = info.cta || "Scrivici su WhatsApp"; cta.href = info.wa || "https://wa.me/393334678099"; $("#info-title").textContent = info.title; $("#info-crumb").textContent = info.title; $("#info-body").innerHTML = info.text; }
   $("#home").hidden = inShop || !!info;
   $("#shop-view").hidden = !inShop;
   $("#drawer").hidden = true;
