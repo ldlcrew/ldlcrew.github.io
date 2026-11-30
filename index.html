@@ -501,11 +501,11 @@ html.pv-open, html.pv-open body { overflow: hidden; }
 .pv[hidden] { display: none; }
 .pv-top { display: flex; justify-content: space-between; align-items: center; padding: calc(10px + env(safe-area-inset-top, 0px)) 15px 10px; font-size: 12px; letter-spacing: .1em; color: var(--muted); }
 .pv-x { background: none; border: 0; color: #fff; font-size: 22px; padding: 6px 4px; cursor: pointer; }
-.pv-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; min-height: 0; }
+.pv-track { height: 100%; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; min-height: 0; }
 .pv-track::-webkit-scrollbar { display: none; }
 .pv-track.locked { overflow-x: hidden; }
-.pv-slide { flex: 0 0 100%; scroll-snap-align: center; overflow: hidden; display: grid; place-items: center; background: #fff; cursor: zoom-in; }
-.pv-slide img { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; transition: transform .25s ease; user-select: none; -webkit-user-drag: none; }
+.pv-slide { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: center; overflow: hidden; background: #fff; cursor: zoom-in; transition: background-color .2s; }
+.pv-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .25s ease; user-select: none; -webkit-user-drag: none; }
 .pv-slide.zoom { cursor: zoom-out; touch-action: none; }
 .pv-slide.zoom img { transform: scale(2.5); transition: transform .25s ease, transform-origin 0s; }
 .pv-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 44px; height: 44px; border: 0; background: rgb(12 13 15 / .6); color: #fff; font-size: 26px; cursor: pointer; display: none; }
@@ -1087,11 +1087,22 @@ function openViewer(id) {
   const p = PRODUCTS.find(x => x.id === id); if (!p) return;
   pvList = [...(p.gallery || []), p.img];
   pvTrack.innerHTML = pvList.map((src, i) => `<div class="pv-slide"><img src="${src}" alt="${p.name}, foto ${i + 1}" ${i ? 'loading="lazy"' : ""} draggable="false"></div>`).join("");
+  pvTrack.querySelectorAll("img").forEach(im => { if (im.complete && im.naturalWidth) edgeColor(im); else im.addEventListener("load", () => edgeColor(im), { once: true }); });
   $("#pv-name").textContent = p.name;
   const pk = $("#pv-pick"); pk.dataset.key = p.id; pk.dataset.label = p.name + priceText(p);
   pk.setAttribute("aria-pressed", picked.has(p.id)); pk.textContent = picked.has(p.id) ? "Preselezionato" : "Preseleziona";
   pv.classList.toggle("single", pvList.length < 2);
   pv.hidden = false; document.documentElement.classList.add("pv-open"); pvTrack.scrollLeft = 0; pvCount(); $("#pv-x").focus();
+}
+function edgeColor(im) {
+  try {
+    const c = document.createElement("canvas"), w = c.width = 40, h = c.height = Math.max(1, Math.round(40 * im.naturalHeight / im.naturalWidth));
+    const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0, w, h);
+    const d = x.getImageData(0, 0, w, h).data, px = (i, j) => { const k = (j * w + i) * 4; return [d[k], d[k + 1], d[k + 2]]; };
+    const pts = [px(1, 1), px(w - 2, 1), px(1, (h / 2) | 0), px(w - 2, (h / 2) | 0)];
+    const m = [0, 1, 2].map(k => Math.round(pts.reduce((a, p) => a + p[k], 0) / pts.length));
+    im.parentElement.style.backgroundColor = `rgb(${m.join(",")})`;
+  } catch (e) {}
 }
 function closeViewer() { pv.hidden = true; document.documentElement.classList.remove("pv-open"); pvTrack.innerHTML = ""; }
 const pvIndex = () => Math.round(pvTrack.scrollLeft / pvTrack.clientWidth);
