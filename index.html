@@ -501,17 +501,13 @@ html.pv-open, html.pv-open body { overflow: hidden; }
 .pv[hidden] { display: none; }
 .pv-top { display: flex; justify-content: space-between; align-items: center; padding: calc(10px + env(safe-area-inset-top, 0px)) 15px 10px; font-size: 12px; letter-spacing: .1em; color: var(--muted); }
 .pv-x { background: none; border: 0; color: #fff; font-size: 22px; padding: 6px 4px; cursor: pointer; }
-.pv-track { height: 100%; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; min-height: 0; }
+.pv-track { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; display: flex; flex-direction: column; gap: 2px; }
 .pv-track::-webkit-scrollbar { display: none; }
-.pv-track.locked { overflow-x: hidden; }
-.pv-slide { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: center; overflow: hidden; background: #fff; cursor: zoom-in; transition: background-color .2s; }
-.pv-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .25s ease; user-select: none; -webkit-user-drag: none; }
+.pv-track.locked { overflow-y: hidden; }
+.pv-slide { position: relative; flex: none; width: 100%; max-width: 640px; margin: 0 auto; overflow: hidden; background: #eceef0; cursor: zoom-in; }
+.pv-slide img { display: block; width: 100%; height: auto; transition: transform .25s ease; user-select: none; -webkit-user-drag: none; }
 .pv-slide.zoom { cursor: zoom-out; touch-action: none; }
 .pv-slide.zoom img { transform: scale(2.5); transition: transform .25s ease, transform-origin 0s; }
-.pv-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 44px; height: 44px; border: 0; background: rgb(12 13 15 / .6); color: #fff; font-size: 26px; cursor: pointer; display: none; }
-.pv-nav.prev { left: 10px; } .pv-nav.next { right: 10px; }
-@media (hover: hover) and (min-width: 700px) { .pv-nav { display: block; } }
-.pv.single .pv-nav { display: none; }
 .pv-bottom { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 15px calc(12px + env(safe-area-inset-bottom, 0px)); }
 #pv-name { font-size: 15px; color: #f2f3f5; }
 .pv-hint { font-size: 11px; color: var(--muted); margin-top: 3px; }
@@ -743,8 +739,7 @@ html.pv-open, html.pv-open body { overflow: hidden; }
 <div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pv-name">
   <div class="pv-top"><span id="pv-count"></span><button type="button" class="pv-x" id="pv-x" aria-label="Chiudi">✕</button></div>
   <div class="pv-track" id="pv-track"></div>
-  <button type="button" class="pv-nav prev" data-pv="-1" aria-label="Foto precedente">‹</button><button type="button" class="pv-nav next" data-pv="1" aria-label="Foto successiva">›</button>
-  <div class="pv-bottom"><div><div id="pv-name"></div><div class="pv-hint">Tocca la foto per ingrandire</div></div><button class="pick" type="button" id="pv-pick">Preseleziona</button></div>
+  <div class="pv-bottom"><div><div id="pv-name"></div><div class="pv-hint" id="pv-hint">Scorri in giù · tocca per ingrandire</div></div><button class="pick" type="button" id="pv-pick">Preseleziona</button></div>
 </div>
 <div class="bag" id="bag" role="region" aria-label="Preselezione"><div class="page in">
   <div><p id="bag-text">0 capi preselezionati</p><small>Mandali a Luca su WhatsApp e fissate l'appuntamento.</small></div>
@@ -1087,25 +1082,18 @@ function openViewer(id) {
   const p = PRODUCTS.find(x => x.id === id); if (!p) return;
   pvList = [...(p.gallery || []), p.img];
   pvTrack.innerHTML = pvList.map((src, i) => `<div class="pv-slide"><img src="${src}" alt="${p.name}, foto ${i + 1}" ${i ? 'loading="lazy"' : ""} draggable="false"></div>`).join("");
-  pvTrack.querySelectorAll("img").forEach(im => { if (im.complete && im.naturalWidth) edgeColor(im); else im.addEventListener("load", () => edgeColor(im), { once: true }); });
+  pvTrack.querySelectorAll("img").forEach(im => im.addEventListener("load", pvCount, { once: true }));
+  $("#pv-hint").textContent = pvList.length > 1 ? "Scorri in giù · tocca per ingrandire" : "Tocca la foto per ingrandire";
   $("#pv-name").textContent = p.name;
   const pk = $("#pv-pick"); pk.dataset.key = p.id; pk.dataset.label = p.name + priceText(p);
   pk.setAttribute("aria-pressed", picked.has(p.id)); pk.textContent = picked.has(p.id) ? "Preselezionato" : "Preseleziona";
   pv.classList.toggle("single", pvList.length < 2);
-  pv.hidden = false; document.documentElement.classList.add("pv-open"); pvTrack.scrollLeft = 0; pvCount(); $("#pv-x").focus();
-}
-function edgeColor(im) {
-  try {
-    const c = document.createElement("canvas"), w = c.width = 40, h = c.height = Math.max(1, Math.round(40 * im.naturalHeight / im.naturalWidth));
-    const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0, w, h);
-    const d = x.getImageData(0, 0, w, h).data, px = (i, j) => { const k = (j * w + i) * 4; return [d[k], d[k + 1], d[k + 2]]; };
-    const pts = [px(1, 1), px(w - 2, 1), px(1, (h / 2) | 0), px(w - 2, (h / 2) | 0)];
-    const m = [0, 1, 2].map(k => Math.round(pts.reduce((a, p) => a + p[k], 0) / pts.length));
-    im.parentElement.style.backgroundColor = `rgb(${m.join(",")})`;
-  } catch (e) {}
+  pv.hidden = false; document.documentElement.classList.add("pv-open"); pvTrack.scrollTop = 0; pvCount(); $("#pv-x").focus();
 }
 function closeViewer() { pv.hidden = true; document.documentElement.classList.remove("pv-open"); pvTrack.innerHTML = ""; }
-const pvIndex = () => Math.round(pvTrack.scrollLeft / pvTrack.clientWidth);
+const pvSlides = () => [...pvTrack.children];
+const pvIndex = () => { if (pvTrack.scrollTop < 5) return 0; const t = pvTrack.scrollTop + pvTrack.clientHeight / 3; let k = 0; pvSlides().forEach((el, i) => { if (el.offsetTop - pvTrack.offsetTop <= t) k = i; }); return k; };
+const pvGo = (i) => { const el = pvSlides()[Math.max(0, Math.min(pvList.length - 1, i))]; if (el) pvTrack.scrollTo({ top: el.offsetTop - pvTrack.offsetTop, behavior: "smooth" }); };
 function pvCount() { $("#pv-count").textContent = pvList.length > 1 ? `${pvIndex() + 1} / ${pvList.length}` : ""; }
 function unzoom() { pvTrack.querySelectorAll(".pv-slide.zoom").forEach(s => { s.classList.remove("zoom"); s.firstElementChild.style.transformOrigin = ""; }); pvTrack.classList.remove("locked"); }
 function zoomAt(slide, x, y) { const r = slide.getBoundingClientRect(); slide.firstElementChild.style.transformOrigin = `${((x - r.left) / r.width) * 100}% ${((y - r.top) / r.height) * 100}%`; }
@@ -1120,12 +1108,11 @@ pvTrack.addEventListener("touchmove", (e) => { const sl = e.target.closest(".pv-
 document.addEventListener("click", (e) => {
   const o = e.target.closest("[data-view]"); if (o) { openViewer(o.dataset.view); return; }
   if (e.target.closest("#pv-x")) { closeViewer(); return; }
-  const n = e.target.closest("[data-pv]"); if (n) { unzoom(); pvTrack.scrollTo({ left: (pvIndex() + +n.dataset.pv) * pvTrack.clientWidth, behavior: "smooth" }); }
 });
 document.addEventListener("keydown", (e) => {
   if (pv.hidden) return;
   if (e.key === "Escape") closeViewer();
-  if (e.key === "ArrowRight" || e.key === "ArrowLeft") { unzoom(); pvTrack.scrollTo({ left: (pvIndex() + (e.key === "ArrowRight" ? 1 : -1)) * pvTrack.clientWidth, behavior: "smooth" }); }
+  if (["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key)) { e.preventDefault(); unzoom(); pvGo(pvIndex() + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1)); }
 });
 window.addEventListener("hashchange", () => { if (!pv.hidden) closeViewer(); });
 function route() {
