@@ -501,6 +501,30 @@ body { font-stretch: 125%; background:
 .rev-note, .rev-msg { margin: 0 !important; font-size: 13px !important; color: var(--muted) !important; }
 .rev-msg { color: #81d8d0 !important; }
 .rev-form .wa-btn { border: 0; cursor: pointer; text-align: left; width: 100%; }
+/* scheda foto con zoom */
+.ph-open { position: absolute; inset: 0; z-index: 1; background: none; border: 0; padding: 0; cursor: zoom-in; }
+.ph .pick { z-index: 2; }
+.ph-count { position: absolute; top: 8px; right: 8px; z-index: 2; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; background: rgb(12 13 15 / .75); color: #fff; padding: 4px 7px; pointer-events: none; }
+html.pv-open, html.pv-open body { overflow: hidden; }
+.pv { position: fixed; inset: 0; z-index: 200; background: #0c0d0f; display: grid; grid-template-rows: auto 1fr auto; }
+.pv[hidden] { display: none; }
+.pv-top { display: flex; justify-content: space-between; align-items: center; padding: calc(10px + env(safe-area-inset-top, 0px)) 15px 10px; font-size: 12px; letter-spacing: .1em; color: var(--muted); }
+.pv-x { background: none; border: 0; color: #fff; font-size: 22px; padding: 6px 4px; cursor: pointer; }
+.pv-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; min-height: 0; }
+.pv-track::-webkit-scrollbar { display: none; }
+.pv-track.locked { overflow-x: hidden; }
+.pv-slide { flex: 0 0 100%; scroll-snap-align: center; overflow: hidden; display: grid; place-items: center; background: #fff; cursor: zoom-in; }
+.pv-slide img { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; transition: transform .25s ease; user-select: none; -webkit-user-drag: none; }
+.pv-slide.zoom { cursor: zoom-out; touch-action: none; }
+.pv-slide.zoom img { transform: scale(2.5); transition: transform .25s ease, transform-origin 0s; }
+.pv-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 44px; height: 44px; border: 0; background: rgb(12 13 15 / .6); color: #fff; font-size: 26px; cursor: pointer; display: none; }
+.pv-nav.prev { left: 10px; } .pv-nav.next { right: 10px; }
+@media (hover: hover) and (min-width: 700px) { .pv-nav { display: block; } }
+.pv.single .pv-nav { display: none; }
+.pv-bottom { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 15px calc(12px + env(safe-area-inset-bottom, 0px)); }
+#pv-name { font-size: 15px; color: #f2f3f5; }
+.pv-hint { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.pv-bottom .pick { position: static; width: auto; flex: none; padding: 12px 18px; opacity: 1; transform: none; }
 /* foto vere dei capi */
 .prod .ph { aspect-ratio: 9 / 16; }
 .prod { align-content: start; }
@@ -716,6 +740,12 @@ body { font-stretch: 125%; background:
   </div>
 </footer>
 
+<div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pv-name">
+  <div class="pv-top"><span id="pv-count"></span><button type="button" class="pv-x" id="pv-x" aria-label="Chiudi">✕</button></div>
+  <div class="pv-track" id="pv-track"></div>
+  <button type="button" class="pv-nav prev" data-pv="-1" aria-label="Foto precedente">‹</button><button type="button" class="pv-nav next" data-pv="1" aria-label="Foto successiva">›</button>
+  <div class="pv-bottom"><div><div id="pv-name"></div><div class="pv-hint">Tocca la foto per ingrandire</div></div><button class="pick" type="button" id="pv-pick">Preseleziona</button></div>
+</div>
 <div class="bag" id="bag" role="region" aria-label="Preselezione"><div class="page in">
   <div><p id="bag-text">0 capi preselezionati</p><small>Mandali a Luca su WhatsApp e fissate l'appuntamento.</small></div>
   <div class="acts"><button type="button" id="bag-clear">Svuota</button><a class="cta" id="bag-wa" href="https://wa.me/393334678099" target="_blank" rel="noopener">Invia su WhatsApp</a></div>
@@ -761,7 +791,7 @@ const PRODUCTS = [
   { id: "coordinato-camicia-pantalone-black", name: "Coordinato camicia e pantalone black", cat: "coordinati", sub: "Coordinati lunghi", img: "coordinato-camicia-pantalone-black.jpg" },
   { id: "coordinato-camicia-pantalone-moro", name: "Coordinato camicia e pantalone moro", cat: "coordinati", sub: "Coordinati lunghi", img: "coordinato-camicia-pantalone-moro.jpg" },
   { id: "coordinato-camicia-pantalone-tortora", name: "Coordinato camicia e pantalone tortora", cat: "coordinati", sub: "Coordinati lunghi", img: "coordinato-camicia-pantalone-tortora.jpg" },
-  { id: "tshirt-lupetto-blu", name: "T-shirt lupetto blu", cat: "tshirt", sub: "T-shirt", img: "tshirt-lupetto-blu.jpg" },
+  { id: "tshirt-lupetto-blu", name: "T-shirt lupetto blu", cat: "tshirt", sub: "T-shirt", img: "tshirt-lupetto-blu.jpg", gallery: ["foto/tshirt-lupetto-blu-1.jpg", "foto/tshirt-lupetto-blu-2.jpg", "foto/tshirt-lupetto-blu-3.jpg", "foto/tshirt-lupetto-blu-4.jpg", "foto/tshirt-lupetto-blu-5.jpg", "foto/tshirt-lupetto-blu-6.jpg"] },
   { id: "tshirt-lupetto-bordeaux", name: "T-shirt lupetto bordeaux", cat: "tshirt", sub: "T-shirt", img: "tshirt-lupetto-bordeaux.jpg" },
   { id: "tshirt-lupetto-verde-militare", name: "T-shirt lupetto verde militare", cat: "tshirt", sub: "T-shirt", img: "tshirt-lupetto-verde-militare.jpg" },
   { id: "tshirt-lupetto-moro", name: "T-shirt lupetto moro", cat: "tshirt", sub: "T-shirt", img: "tshirt-lupetto-moro.jpg" },
@@ -774,7 +804,7 @@ const picked = new Set();
 const pickedInfo = new Map();
 function realCard(p) {
   const on = picked.has(p.id);
-  return `<article class="prod"><div class="ph has-img">${p.promo ? '<span class="new promo-tag">Promo</span>' : ""}<img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async">
+  return `<article class="prod"><div class="ph has-img">${p.promo ? '<span class="new promo-tag">Promo</span>' : ""}${p.gallery ? `<span class="ph-count">${p.gallery.length + 1} foto</span>` : ""}<button type="button" class="ph-open" data-view="${p.id}" aria-label="Guarda le foto di ${p.name}"></button><img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async">
     <button class="pick" type="button" data-key="${p.id}" data-label="${p.name}${priceText(p)}" aria-pressed="${on}">${on ? "Preselezionato" : "Preseleziona"}</button></div>
     <div class="info"><div>${p.name}</div>${p.note ? `<div class="p">${p.note}</div>` : ""}${priceHtml(p)}</div></article>`;
 }
@@ -1072,6 +1102,43 @@ document.addEventListener("submit", (e) => {
   window.open("https://wa.me/393334678099?text=" + encodeURIComponent(msg), "_blank", "noopener");
   $("#rev-msg").textContent = "Grazie! Si è aperto WhatsApp: premi invio per mandarla a Luca.";
 });
+// scheda foto del capo: scorri le foto, tocca per ingrandire e muovi il dito per guardare i dettagli
+const pv = $("#pv"), pvTrack = $("#pv-track");
+let pvList = [];
+function openViewer(id) {
+  const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+  pvList = [...(p.gallery || []), p.img];
+  pvTrack.innerHTML = pvList.map((src, i) => `<div class="pv-slide"><img src="${src}" alt="${p.name}, foto ${i + 1}" ${i ? 'loading="lazy"' : ""} draggable="false"></div>`).join("");
+  $("#pv-name").textContent = p.name;
+  const pk = $("#pv-pick"); pk.dataset.key = p.id; pk.dataset.label = p.name + priceText(p);
+  pk.setAttribute("aria-pressed", picked.has(p.id)); pk.textContent = picked.has(p.id) ? "Preselezionato" : "Preseleziona";
+  pv.classList.toggle("single", pvList.length < 2);
+  pv.hidden = false; document.documentElement.classList.add("pv-open"); pvTrack.scrollLeft = 0; pvCount(); $("#pv-x").focus();
+}
+function closeViewer() { pv.hidden = true; document.documentElement.classList.remove("pv-open"); pvTrack.innerHTML = ""; }
+const pvIndex = () => Math.round(pvTrack.scrollLeft / pvTrack.clientWidth);
+function pvCount() { $("#pv-count").textContent = pvList.length > 1 ? `${pvIndex() + 1} / ${pvList.length}` : ""; }
+function unzoom() { pvTrack.querySelectorAll(".pv-slide.zoom").forEach(s => { s.classList.remove("zoom"); s.firstElementChild.style.transformOrigin = ""; }); pvTrack.classList.remove("locked"); }
+function zoomAt(slide, x, y) { const r = slide.getBoundingClientRect(); slide.firstElementChild.style.transformOrigin = `${((x - r.left) / r.width) * 100}% ${((y - r.top) / r.height) * 100}%`; }
+pvTrack.addEventListener("scroll", () => { pvCount(); }, { passive: true });
+pvTrack.addEventListener("click", (e) => {
+  const sl = e.target.closest(".pv-slide"); if (!sl) return;
+  if (sl.classList.contains("zoom")) { unzoom(); return; }
+  sl.classList.add("zoom"); pvTrack.classList.add("locked"); zoomAt(sl, e.clientX, e.clientY);
+});
+pvTrack.addEventListener("pointermove", (e) => { const sl = e.target.closest(".pv-slide.zoom"); if (sl) zoomAt(sl, e.clientX, e.clientY); });
+pvTrack.addEventListener("touchmove", (e) => { const sl = e.target.closest(".pv-slide.zoom"); if (sl && e.touches.length === 1) { e.preventDefault(); zoomAt(sl, e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
+document.addEventListener("click", (e) => {
+  const o = e.target.closest("[data-view]"); if (o) { openViewer(o.dataset.view); return; }
+  if (e.target.closest("#pv-x")) { closeViewer(); return; }
+  const n = e.target.closest("[data-pv]"); if (n) { unzoom(); pvTrack.scrollTo({ left: (pvIndex() + +n.dataset.pv) * pvTrack.clientWidth, behavior: "smooth" }); }
+});
+document.addEventListener("keydown", (e) => {
+  if (pv.hidden) return;
+  if (e.key === "Escape") closeViewer();
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") { unzoom(); pvTrack.scrollTo({ left: (pvIndex() + (e.key === "ArrowRight" ? 1 : -1)) * pvTrack.clientWidth, behavior: "smooth" }); }
+});
+window.addEventListener("hashchange", () => { if (!pv.hidden) closeViewer(); });
 function route() {
   stopVideos();
   const h = location.hash.slice(1);
@@ -1124,7 +1191,7 @@ function goTo(id) {
 document.addEventListener("click", (e) => {
   const pk = e.target.closest(".pick");
   if (pk) { const k = pk.dataset.key; if (picked.has(k)) { picked.delete(k); pickedInfo.delete(k); } else { picked.add(k); pickedInfo.set(k, pk.dataset.label || "Capo"); }
-    pk.setAttribute("aria-pressed", picked.has(k)); pk.textContent = picked.has(k) ? "Preselezionato" : "Preseleziona"; updateBag(); return; }
+    document.querySelectorAll(`.pick[data-key="${k}"]`).forEach(x => { x.setAttribute("aria-pressed", picked.has(k)); x.textContent = picked.has(k) ? "Preselezionato" : "Preseleziona"; }); updateBag(); return; }
   const a = e.target.closest("[data-l1]");
   if (a) { location.hash = a.dataset.l1; return; }
   const ac = e.target.closest("[data-acc]");
