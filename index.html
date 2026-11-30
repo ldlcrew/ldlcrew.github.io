@@ -503,11 +503,18 @@ html.pv-open, html.pv-open body { overflow: hidden; }
 .pv-x { background: none; border: 0; color: #fff; font-size: 22px; padding: 6px 4px; cursor: pointer; }
 .pv-track { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; display: flex; flex-direction: column; gap: 2px; }
 .pv-track::-webkit-scrollbar { display: none; }
-.pv-track.locked { overflow-y: hidden; }
 .pv-slide { position: relative; flex: none; width: 100%; max-width: 640px; margin: 0 auto; overflow: hidden; background: #eceef0; cursor: zoom-in; }
-.pv-slide img { display: block; width: 100%; height: auto; transition: transform .25s ease; user-select: none; -webkit-user-drag: none; }
-.pv-slide.zoom { cursor: zoom-out; touch-action: none; }
-.pv-slide.zoom img { transform: scale(2.5); transition: transform .25s ease, transform-origin 0s; }
+.pv-slide img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+.zv { position: fixed; inset: 0; z-index: 210; background: #fff; }
+.zv[hidden] { display: none; }
+.zv-in { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; cursor: zoom-out; scrollbar-width: none; }
+.zv-in::-webkit-scrollbar { display: none; }
+.zv-in img { display: block; max-width: none; width: auto; height: 140vh; height: 140dvh; }
+.zv.tall .zv-in img { width: 230vw; height: auto; }
+.zv-x { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); right: 12px; z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(12 13 15 / .8); color: #fff; font-size: 20px; cursor: pointer; }
+.zv-hint { position: absolute; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 2; white-space: nowrap; font-size: 12px; color: #fff; background: rgb(12 13 15 / .8); padding: 8px 12px; pointer-events: none; }
+@media (min-width: 900px) { .zv.tall .zv-in img { width: 120vw; } }
+.zv-hint { transition: opacity .4s; } .zv.hint-off .zv-hint { opacity: 0; }
 .pv-bottom { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 15px calc(12px + env(safe-area-inset-bottom, 0px)); }
 #pv-name { font-size: 15px; color: #f2f3f5; }
 .pv-hint { font-size: 11px; color: var(--muted); margin-top: 3px; }
@@ -741,6 +748,7 @@ html.pv-open, html.pv-open body { overflow: hidden; }
   <div class="pv-track" id="pv-track"></div>
   <div class="pv-bottom"><div><div id="pv-name"></div><div class="pv-hint" id="pv-hint">Scorri in giù · tocca per ingrandire</div></div><button class="pick" type="button" id="pv-pick">Preseleziona</button></div>
 </div>
+<div class="zv" id="zv" hidden role="dialog" aria-label="Foto ingrandita"><div class="zv-in" id="zv-in"><img id="zv-img" alt="" draggable="false"></div><button type="button" class="zv-x" id="zv-x" aria-label="Chiudi lo zoom">✕</button><div class="zv-hint">Muovi il dito per vedere i dettagli</div></div>
 <div class="bag" id="bag" role="region" aria-label="Preselezione"><div class="page in">
   <div><p id="bag-text">0 capi preselezionati</p><small>Mandali a Luca su WhatsApp e fissate l'appuntamento.</small></div>
   <div class="acts"><button type="button" id="bag-clear">Svuota</button><a class="cta" id="bag-wa" href="https://wa.me/393334678099" target="_blank" rel="noopener">Invia su WhatsApp</a></div>
@@ -1090,31 +1098,41 @@ function openViewer(id) {
   pv.classList.toggle("single", pvList.length < 2);
   pv.hidden = false; document.documentElement.classList.add("pv-open"); pvTrack.scrollTop = 0; pvCount(); $("#pv-x").focus();
 }
-function closeViewer() { pv.hidden = true; document.documentElement.classList.remove("pv-open"); pvTrack.innerHTML = ""; }
+function closeViewer() { closeZoom(); pv.hidden = true; document.documentElement.classList.remove("pv-open"); pvTrack.innerHTML = ""; }
 const pvSlides = () => [...pvTrack.children];
 const pvIndex = () => { if (pvTrack.scrollTop < 5) return 0; const t = pvTrack.scrollTop + pvTrack.clientHeight / 3; let k = 0; pvSlides().forEach((el, i) => { if (el.offsetTop - pvTrack.offsetTop <= t) k = i; }); return k; };
 const pvGo = (i) => { const el = pvSlides()[Math.max(0, Math.min(pvList.length - 1, i))]; if (el) pvTrack.scrollTo({ top: el.offsetTop - pvTrack.offsetTop, behavior: "smooth" }); };
 function pvCount() { $("#pv-count").textContent = pvList.length > 1 ? `${pvIndex() + 1} / ${pvList.length}` : ""; }
-function unzoom() { pvTrack.querySelectorAll(".pv-slide.zoom").forEach(s => { s.classList.remove("zoom"); s.firstElementChild.style.transformOrigin = ""; }); pvTrack.classList.remove("locked"); }
-function zoomAt(slide, x, y) { const r = slide.getBoundingClientRect(); slide.firstElementChild.style.transformOrigin = `${((x - r.left) / r.width) * 100}% ${((y - r.top) / r.height) * 100}%`; }
+// zoom: la foto si apre grande in un livello a parte e si sposta con lo scorrimento normale del telefono (fluido, niente blocchi)
+const zv = $("#zv"), zvIn = $("#zv-in"), zvImg = $("#zv-img");
+function openZoom(img, fx, fy) {
+  zvImg.onload = () => {
+    zvIn.scrollLeft = Math.max(0, fx * zvImg.offsetWidth - zvIn.clientWidth / 2);
+    zvIn.scrollTop = Math.max(0, fy * zvImg.offsetHeight - zvIn.clientHeight / 2);
+  };
+  zv.classList.toggle("tall", img.naturalHeight > img.naturalWidth);
+  zv.classList.remove("hint-off"); clearTimeout(openZoom.t); openZoom.t = setTimeout(() => zv.classList.add("hint-off"), 2500);
+  zv.hidden = false; zvImg.src = img.currentSrc || img.src; if (zvImg.complete) zvImg.onload();
+}
+function closeZoom() { zv.hidden = true; zvImg.removeAttribute("src"); }
 pvTrack.addEventListener("scroll", () => { pvCount(); }, { passive: true });
 pvTrack.addEventListener("click", (e) => {
-  const sl = e.target.closest(".pv-slide"); if (!sl) return;
-  if (sl.classList.contains("zoom")) { unzoom(); return; }
-  sl.classList.add("zoom"); pvTrack.classList.add("locked"); zoomAt(sl, e.clientX, e.clientY);
+  const im = e.target.closest(".pv-slide img"); if (!im) return;
+  const r = im.getBoundingClientRect(); openZoom(im, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
 });
-pvTrack.addEventListener("pointermove", (e) => { const sl = e.target.closest(".pv-slide.zoom"); if (sl) zoomAt(sl, e.clientX, e.clientY); });
-pvTrack.addEventListener("touchmove", (e) => { const sl = e.target.closest(".pv-slide.zoom"); if (sl && e.touches.length === 1) { e.preventDefault(); zoomAt(sl, e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
+zvIn.addEventListener("click", closeZoom);
 document.addEventListener("click", (e) => {
   const o = e.target.closest("[data-view]"); if (o) { openViewer(o.dataset.view); return; }
+  if (e.target.closest("#zv-x")) { closeZoom(); return; }
   if (e.target.closest("#pv-x")) { closeViewer(); return; }
 });
 document.addEventListener("keydown", (e) => {
+  if (!zv.hidden) { if (e.key === "Escape") closeZoom(); return; }
   if (pv.hidden) return;
   if (e.key === "Escape") closeViewer();
-  if (["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key)) { e.preventDefault(); unzoom(); pvGo(pvIndex() + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1)); }
+  if (["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(e.key)) { e.preventDefault(); pvGo(pvIndex() + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1)); }
 });
-window.addEventListener("hashchange", () => { if (!pv.hidden) closeViewer(); });
+window.addEventListener("hashchange", () => { closeZoom(); if (!pv.hidden) closeViewer(); });
 function route() {
   stopVideos();
   const h = location.hash.slice(1);
