@@ -466,6 +466,21 @@ body { font-stretch: 125%; background:
 .ev .info-h { margin: 0; }
 .ev video { width: 100%; aspect-ratio: 16 / 9; background: #000; display: block; }
 .ev video.vert { aspect-ratio: 9 / 16; max-width: min(300px, 70%); }
+/* promo e componi il tuo look */
+.promo-tag { background: #81d8d0 !important; color: #0c0d0f !important; }
+.promo-p { color: #81d8d0; font-weight: 500; }
+.info .grid { margin-top: 10px; }
+.info .info-body > *, #cmp { min-width: 0; max-width: 100%; }
+.cmp-row { max-width: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: 128px; gap: var(--gap); overflow-x: auto; scrollbar-width: none; padding-bottom: 6px; }
+.cmp-row::-webkit-scrollbar { display: none; }
+.cmp-item { display: grid; gap: 6px; align-content: start; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; font-size: 12px; line-height: 1.3; color: #c3c6cc; }
+.cmp-item img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: #eceef0; outline: 2px solid transparent; outline-offset: -2px; transition: outline-color .2s; }
+.cmp-item[aria-pressed="true"] img { outline-color: #81d8d0; }
+.cmp-item[aria-pressed="true"] span { color: #81d8d0; }
+.cmp-bar { position: sticky; bottom: 0; z-index: 3; margin-top: 26px; padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 12px; background: linear-gradient(to top, #0c0d0f 75%, rgb(12 13 15 / 0)); }
+.cmp-look { display: flex; gap: 8px; align-items: center; min-height: 92px; color: var(--muted); font-size: 13px; }
+.cmp-look img { height: 92px; aspect-ratio: 9 / 16; object-fit: cover; background: #eceef0; }
+.wa-btn.off { opacity: .45; pointer-events: none; }
 /* foto vere dei capi */
 .prod .ph { aspect-ratio: 9 / 16; }
 .prod { align-content: start; }
@@ -655,6 +670,8 @@ body { font-stretch: 125%; background:
     <div class="f-col">
       <h4>Aiuto</h4>
       <a href="#home" data-go="prenota">Prenota</a>
+      <a href="#componi">Componi il tuo look</a>
+      <a href="#carta-regalo">Carta regalo</a>
       <a href="#sartoria">Sartoria inclusa</a>
       <a href="#garanzia">Garanzia sul prodotto</a>
       <a href="#resi">Resi e cambi</a>
@@ -736,10 +753,19 @@ const picked = new Set();
 const pickedInfo = new Map();
 function realCard(p) {
   const on = picked.has(p.id);
-  return `<article class="prod"><div class="ph has-img"><img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async">
-    <button class="pick" type="button" data-key="${p.id}" data-label="${p.name}" aria-pressed="${on}">${on ? "Preselezionato" : "Preseleziona"}</button></div>
-    <div class="info"><div>${p.name}</div>${p.note ? `<div class="p">${p.note}</div>` : ""}</div></article>`;
+  return `<article class="prod"><div class="ph has-img">${p.promo ? '<span class="new promo-tag">Promo</span>' : ""}<img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async">
+    <button class="pick" type="button" data-key="${p.id}" data-label="${p.name}${priceText(p)}" aria-pressed="${on}">${on ? "Preselezionato" : "Preseleziona"}</button></div>
+    <div class="info"><div>${p.name}</div>${p.note ? `<div class="p">${p.note}</div>` : ""}${priceHtml(p)}</div></article>`;
 }
+// prezzi: facoltativi. price = prezzo pieno, promo = prezzo in promo (se c'e' il capo compare anche in "Promo")
+const euro = (n) => n.toLocaleString("it-IT") + " €";
+function priceHtml(p) {
+  if (p.promo && p.price) return `<div class="p"><s>${euro(p.price)}</s> <b class="promo-p">${euro(p.promo)}</b></div>`;
+  if (p.promo) return `<div class="p"><b class="promo-p">In promo</b>, chiedi il prezzo su WhatsApp</div>`;
+  return p.price ? `<div class="p">${euro(p.price)}</div>` : "";
+}
+const priceText = (p) => p.promo && p.price ? ` (${euro(p.promo)} invece di ${euro(p.price)})` : p.price ? ` (${euro(p.price)})` : "";
+const hasPromo = () => PRODUCTS.some(p => p.promo);
 function itemsFor(colId, sub, n) {
   const real = PRODUCTS.filter(p => p.cat === colId && p.sub === sub);
   return real.length ? real.map(realCard) : Array.from({ length: n }, (_, i) => card(colId + sub + i, sub));
@@ -773,11 +799,14 @@ function drawer(level, id) {
       <li><button type="button" class="strong" data-dl="2" data-id="accessori"><span class="t">Accessori</span> ${CHEV}</button></li>
       <li><a class="strong" href="#scarpe"><span class="t">Scarpe</span></a></li>
       <li><a class="strong" href="#home" data-go="drop"><span class="t">New drop</span></a></li>
+      ${hasPromo() ? `<li><a class="strong" href="#promo"><span class="t">Promo</span></a></li>` : ""}
+      <li><a class="strong" href="#componi"><span class="t">Componi il tuo look</span></a></li>
     </ul>
     <ul class="dlist small page">
       <li><a href="#home" data-go="storia">Chi sono</a></li>
       <li><a href="#showroom">Showroom</a></li>
       <li><a href="#home" data-go="brand">I nostri brand</a></li>
+      <li><a href="#carta-regalo">Carta regalo</a></li>
       <li><a href="#eventi">Eventi moda</a></li>
       <li><a href="#sartoria">Sartoria inclusa</a></li>
       <li><a href="https://wa.me/393334678099" target="_blank" rel="noopener">Prenota su WhatsApp</a></li>
@@ -853,6 +882,13 @@ function renderShop(isAcc) {
 }
 
 const INFO = {
+  "carta-regalo": { title: "Carta regalo", cta: "Chiedi la carta regalo su WhatsApp", wa: "https://wa.me/393334678099?text=" + encodeURIComponent("Ciao Luca! Vorrei una carta regalo LDL Crew."), text: `<p class="lead">Devi fare un regalo e non sai la taglia o lo stile?</p>
+<p>Con la Carta regalo LDL Crew chi la riceve prenota il suo appuntamento in showroom e sceglie con Luca i capi giusti per sé.</p>
+<h3 class="info-h">Importi</h3><p class="todo">[da chiedere a Luca]</p>
+<h3 class="info-h">Validità</h3><p class="todo">[da chiedere a Luca]</p>
+<h3 class="info-h">Come si riceve</h3><p class="todo">[da chiedere a Luca: in showroom, digitale su WhatsApp o entrambe]</p>` },
+  promo: { title: "Promo", text: `<p class="lead">Promo vere, su capi che ci sono tutto l'anno.</p><div class="grid" id="promo-grid"></div>` },
+  componi: { title: "Componi il tuo look", nocta: true, text: `<p class="lead">Scegli un capo per riga, guarda il look completo e mandalo a Luca.</p><div id="cmp"></div>` },
   eventi: { title: "Eventi moda", text: `<p class="lead">I miei eventi moda realizzati.</p>
 <div class="evs">
 <div class="ev"><h3 class="info-h">Fashion show 1</h3><video controls playsinline preload="none" poster="eventi/fashion-show-1.jpg"><source src="eventi/fashion-show-1.mp4" type="video/mp4"></video><p class="todo">[descrizione da Luca]</p></div>
@@ -952,6 +988,32 @@ const stopVideos = (except) => document.querySelectorAll("#info-body video").for
 document.addEventListener("play", (e) => { if (e.target.closest && e.target.closest("#info-body")) stopVideos(e.target); }, true);
 document.addEventListener("visibilitychange", () => { if (document.hidden) stopVideos(); });
 window.addEventListener("pagehide", () => stopVideos());
+// componi il tuo look: un capo per riga, poi il look completo va a Luca su WhatsApp
+const LOOK_ROWS = [
+  { name: "Capospalla", cats: ["capispalla"] },
+  { name: "Felpa o maglia", cats: ["felpe-tute", "maglieria"] },
+  { name: "T-shirt o camicia", cats: ["tshirt", "camicie"] },
+  { name: "Pantaloni", cats: ["pantaloni"] },
+  { name: "Coordinato", cats: ["coordinati", "abiti"] },
+  { name: "Scarpe", cats: ["scarpe"] },
+  { name: "Accessori", cats: ["accessori"] }
+];
+const look = {};
+function renderComponi() {
+  const rows = LOOK_ROWS.map((r, i) => ({ ...r, i, items: PRODUCTS.filter(p => r.cats.includes(p.cat)) })).filter(r => r.items.length);
+  const chosen = Object.values(look).map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+  const msg = "Ciao Luca! Ho composto questo look sul sito:\n" + chosen.map((p, i) => `${i + 1}. ${p.name}${priceText(p)}`).join("\n") + "\n\nMe lo prepari per l'appuntamento?";
+  $("#cmp").innerHTML = rows.map(r => `<h3 class="info-h">${r.name}</h3><div class="cmp-row">` +
+    r.items.map(p => `<button type="button" class="cmp-item" data-row="${r.i}" data-id="${p.id}" aria-pressed="${look[r.i] === p.id}"><img src="${p.img}" alt="" loading="lazy"><span>${p.name}</span></button>`).join("") + `</div>`).join("") +
+    `<div class="cmp-bar"><div class="cmp-look">${chosen.length ? chosen.map(p => `<img src="${p.img}" alt="${p.name}">`).join("") : "<span>Il tuo look: scegli almeno un capo</span>"}</div>` +
+    `<a class="wa-btn${chosen.length ? "" : " off"}" href="${chosen.length ? "https://wa.me/393334678099?text=" + encodeURIComponent(msg) : "#componi"}" target="_blank" rel="noopener"><span>Manda il look a Luca</span><i aria-hidden="true">→</i></a></div>`;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".cmp-item"); if (!b) return;
+  const r = b.dataset.row; look[r] = look[r] === b.dataset.id ? undefined : b.dataset.id; if (!look[r]) delete look[r];
+  const y = window.scrollY, xs = [...document.querySelectorAll(".cmp-row")].map(el => el.scrollLeft); renderComponi();
+  document.querySelectorAll(".cmp-row").forEach((el, i) => { el.scrollLeft = xs[i] || 0; }); window.scrollTo(0, y);
+});
 function route() {
   stopVideos();
   const h = location.hash.slice(1);
@@ -962,10 +1024,12 @@ function route() {
   $("#info-view").hidden = !info;
   const ALIAS = { spedizione: "spedizioni", exchange: "spedizioni" };
   if (!info && ALIAS[h]) { location.replace("#" + ALIAS[h]); return; }
-  if (info) { const cta = $(".info-cta"); cta.querySelector("span").textContent = info.cta || "Scrivici su WhatsApp"; cta.href = info.wa || "https://wa.me/393334678099"; $("#info-title").textContent = info.title; $("#info-crumb").textContent = info.title; $("#info-body").innerHTML = info.text; }
+  if (info) { const cta = $(".info-cta"); cta.hidden = !!info.nocta; cta.querySelector("span").textContent = info.cta || "Scrivici su WhatsApp"; cta.href = info.wa || "https://wa.me/393334678099"; $("#info-title").textContent = info.title; $("#info-crumb").textContent = info.title; $("#info-body").innerHTML = info.text; }
   $("#home").hidden = inShop || !!info;
   $("#shop-view").hidden = !inShop;
   $("#drawer").hidden = true;
+  if (h === "promo") $("#promo-grid").innerHTML = PRODUCTS.filter(p => p.promo).map(realCard).join("") || "<p>In questo momento non ci sono promo attive.</p>";
+  if (h === "componi") renderComponi();
   if (info) window.scrollTo(0, 0);
   if (inShop) { l1 = col ? col.id : "tutto"; l2 = pendingSub || "tutti"; pendingSub = null; renderShop(isAcc); window.scrollTo(0, 0); }
   navState();
