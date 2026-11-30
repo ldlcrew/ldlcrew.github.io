@@ -460,6 +460,12 @@ body { font-stretch: 125%; background:
 /* barra del video e tasto WhatsApp in Tiffany */
 .hero .foot .bar i { background: #81d8d0 !important; box-shadow: 0 0 8px rgb(64 214 200 / .8); }
 .wa-float { background: linear-gradient(180deg, #9be3dc, #4fcabf) !important; color: #0c0d0f !important; box-shadow: 0 6px 18px rgb(64 214 200 / .35) !important; }
+/* eventi moda: video */
+.evs { display: grid; gap: 34px; max-width: 900px; }
+.ev { display: grid; gap: 12px; }
+.ev .info-h { margin: 0; }
+.ev video { width: 100%; aspect-ratio: 16 / 9; background: #000; display: block; }
+.ev video.vert { aspect-ratio: 9 / 16; max-width: min(300px, 70%); }
 /* foto vere dei capi */
 .prod .ph { aspect-ratio: 9 / 16; }
 .prod { align-content: start; }
@@ -658,6 +664,7 @@ body { font-stretch: 125%; background:
       <h4>LDL Crew</h4>
       <a href="#home" data-go="storia">Chi sono</a>
       <a href="#showroom">Showroom</a>
+      <a href="#eventi">Eventi moda</a>
       <a href="#liste">Liste broadcast</a>
       <a href="#home" data-go="look">Condividi il tuo look</a>
     </div>
@@ -755,6 +762,7 @@ function drawer(level, id) {
       <li><a href="#home" data-go="storia">Chi sono</a></li>
       <li><a href="#showroom">Showroom</a></li>
       <li><a href="#home" data-go="brand">I nostri brand</a></li>
+      <li><a href="#eventi">Eventi moda</a></li>
       <li><a href="#sartoria">Sartoria inclusa</a></li>
       <li><a href="https://wa.me/393334678099" target="_blank" rel="noopener">Prenota su WhatsApp</a></li>
       <li><a href="#liste">Liste broadcast</a></li>
@@ -829,6 +837,14 @@ function renderShop(isAcc) {
 }
 
 const INFO = {
+  eventi: { title: "Eventi moda", text: `<p class="lead">I miei eventi moda realizzati.</p>
+<div class="evs">
+<div class="ev"><h3 class="info-h">Fashion show 1</h3><video controls playsinline preload="none" poster="eventi/fashion-show-1.jpg"><source src="eventi/fashion-show-1.mp4" type="video/mp4"></video><p class="todo">[descrizione da Luca]</p></div>
+<div class="ev"><h3 class="info-h">Fashion show 2</h3><video controls playsinline preload="none" poster="eventi/fashion-show-2.jpg" class="vert"><source src="eventi/fashion-show-2.mp4" type="video/mp4"></video><p class="todo">[descrizione da Luca]</p></div>
+<div class="ev"><h3 class="info-h">Fashion show 3</h3><video controls playsinline preload="none" poster="eventi/fashion-show-3.jpg"><source src="eventi/fashion-show-3.mp4" type="video/mp4"></video><p class="todo">[descrizione da Luca]</p></div>
+<div class="ev"><h3 class="info-h">Fashion show 4</h3><video controls playsinline preload="none" poster="eventi/fashion-show-4.jpg"><source src="eventi/fashion-show-4.mp4" type="video/mp4"></video><p class="todo">[descrizione da Luca]</p></div>
+<div class="ev"><h3 class="info-h">Fashion show 5</h3><video controls playsinline preload="none" poster="eventi/fashion-show-5.jpg"><source src="eventi/fashion-show-5.mp4" type="video/mp4"></video><p class="todo">[descrizione da Luca]</p></div>
+</div>` },
   showroom: { title: "Showroom", text: `<p class="lead">Ti aspettiamo in showroom.</p>
 <p>Uno spazio privato, pensato per provare i capi con calma e con attenzione. Si entra solo su appuntamento: ricevo al massimo una o due persone all'ora, per dedicare a ognuno il tempo giusto.</p>
 <p>L'indirizzo e le indicazioni per arrivare te li mandiamo su WhatsApp quando confermi l'appuntamento.</p>
