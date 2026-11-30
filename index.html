@@ -525,6 +525,7 @@ html.pv-open, html.pv-open body { overflow: hidden; }
 #pv-name { font-size: 15px; color: #f2f3f5; }
 .pv-hint { font-size: 11px; color: var(--muted); margin-top: 3px; }
 .pv-bottom .pick { position: static; width: auto; flex: none; padding: 12px 18px; opacity: 1; transform: none; }
+.gc-img { display: block; width: 100%; max-width: 520px; height: auto; margin: 6px 0 26px; box-shadow: 0 20px 50px rgb(0 0 0 / .45); }
 /* gift card disegnata (stile del sito) */
 .gc { position: relative; overflow: hidden; width: 100%; max-width: 460px; aspect-ratio: 1.75; margin: 6px 0 26px; background: linear-gradient(135deg, #16181c, #0c0d0f 60%, #1a1d21); border: 1px solid #2a2d33; box-shadow: 0 20px 50px rgb(0 0 0 / .45); }
 .gc-rib-v { position: absolute; top: 0; bottom: 0; left: 17%; width: 4.5%; background: linear-gradient(90deg, #5fb8b0, #b9f0ea, #5fb8b0); }
@@ -958,7 +959,7 @@ const INFO = {
 <p class="rev-note">La recensione arriva a Luca su WhatsApp. La leggiamo e la pubblichiamo qui.</p>
 <p class="rev-msg" id="rev-msg" role="status"></p>
 </form>` },
-  "carta-regalo": { title: "Gift Card LDL Crew", cta: "Chiedi la Gift Card su WhatsApp", wa: "https://wa.me/393334678099?text=" + encodeURIComponent("Ciao Luca! Vorrei una Gift Card LDL Crew."), text: `<div class="gc" aria-hidden="true"><span class="gc-rib-v"></span><span class="gc-rib-h"></span><span class="gc-logo">LDL<small>CREW</small></span><span class="gc-t">GIFT CARD</span><span class="gc-eur">€</span></div>
+  "carta-regalo": { title: "Gift Card LDL Crew", cta: "Chiedi la Gift Card su WhatsApp", wa: "https://wa.me/393334678099?text=" + encodeURIComponent("Ciao Luca! Vorrei una Gift Card LDL Crew."), text: `<img class="gc-img" src="foto/gift-card.jpg" alt="Gift Card LDL Crew">
 <p class="lead">Vuoi rendere felice qualcuno con un regalo speciale?</p>
 <p>A volte trovare il regalo perfetto non è semplice: taglie, gusti e stili diversi possono rendere difficile la scelta. Con la Gift Card LDL Crew vai sul sicuro: regala la libertà di scegliere ciò che si ama davvero!</p>
 <p>Un pensiero speciale per sorprendere chi vuoi bene, lasciandogli la possibilità di scoprire la collezione LDL Crew, scegliere i propri capi preferiti e creare uno stile che lo rappresenti.</p>
