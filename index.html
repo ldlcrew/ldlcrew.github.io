@@ -931,7 +931,13 @@ const INFO = {
 <p>Siamo profondamente grati a chi ci sceglie, ci sostiene e ripone fiducia nel nostro lavoro.</p>
 <p>Ed è proprio per questo che vogliamo che il tuo investimento sia tutelato e che tu possa acquistare con la consapevolezza di non essere lasciato solo dopo aver effettuato il tuo acquisto.</p>` },
 };
+// video degli eventi: si fermano quando cambi pagina o metti il sito in background, e ne suona uno alla volta
+const stopVideos = (except) => document.querySelectorAll("#info-body video").forEach(v => { if (v !== except && !v.paused) v.pause(); });
+document.addEventListener("play", (e) => { if (e.target.closest && e.target.closest("#info-body")) stopVideos(e.target); }, true);
+document.addEventListener("visibilitychange", () => { if (document.hidden) stopVideos(); });
+window.addEventListener("pagehide", () => stopVideos());
 function route() {
+  stopVideos();
   const h = location.hash.slice(1);
   const isAcc = EXTRA[h] || null;
   const col = CLOTHES.find(c => c.id === h);
