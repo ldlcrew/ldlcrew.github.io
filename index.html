@@ -525,6 +525,15 @@ html.pv-open, html.pv-open body { overflow: hidden; }
 #pv-name { font-size: 15px; color: #f2f3f5; }
 .pv-hint { font-size: 11px; color: var(--muted); margin-top: 3px; }
 .pv-bottom .pick { position: static; width: auto; flex: none; padding: 12px 18px; opacity: 1; transform: none; }
+/* gift card disegnata (stile del sito) */
+.gc { position: relative; overflow: hidden; width: 100%; max-width: 460px; aspect-ratio: 1.75; margin: 6px 0 26px; background: linear-gradient(135deg, #16181c, #0c0d0f 60%, #1a1d21); border: 1px solid #2a2d33; box-shadow: 0 20px 50px rgb(0 0 0 / .45); }
+.gc-rib-v { position: absolute; top: 0; bottom: 0; left: 17%; width: 4.5%; background: linear-gradient(90deg, #5fb8b0, #b9f0ea, #5fb8b0); }
+.gc-rib-h { position: absolute; left: 0; right: 0; top: 58%; height: 7%; background: linear-gradient(180deg, #5fb8b0, #b9f0ea, #5fb8b0); }
+.gc-logo { position: absolute; top: 11%; right: 7%; font-family: "Cinzel", serif; font-size: clamp(22px, 7vw, 34px); letter-spacing: .3em; color: #fff; text-align: center; line-height: 1; }
+.gc-logo small { display: block; font-size: .36em; letter-spacing: .6em; margin-top: 6px; color: #81d8d0; }
+.gc-t { position: absolute; left: 30%; top: 38%; font-family: var(--display, inherit); font-weight: 700; font-size: clamp(18px, 5.6vw, 28px); letter-spacing: .06em; color: #f2f3f5; }
+.gc-eur { position: absolute; left: 30%; top: 73%; width: 34%; height: 15%; background: #f2f3f5; color: #3a8c85; font-weight: 700; font-size: clamp(14px, 4.4vw, 22px); display: flex; align-items: center; padding-left: 4%; }
+#info-body > blockquote { margin: 26px 0 !important; padding: 0 !important; border: 0 !important; font-family: var(--display, inherit); font-weight: 700; font-size: 22px; line-height: 1.2; text-transform: uppercase; letter-spacing: .02em; background: linear-gradient(90deg, #81d8d0, #fff); -webkit-background-clip: text; background-clip: text; color: transparent; }
 /* foto vere dei capi */
 .prod .ph { aspect-ratio: 9 / 16; }
 .prod { align-content: start; }
@@ -715,7 +724,7 @@ html.pv-open, html.pv-open body { overflow: hidden; }
       <h4>Aiuto</h4>
       <a href="#home" data-go="prenota">Prenota</a>
       <a href="#componi">Componi il tuo look</a>
-      <a href="#carta-regalo">Carta regalo</a>
+      <a href="#carta-regalo">Gift Card</a>
       <a href="#sartoria">Sartoria inclusa</a>
       <a href="#garanzia">Garanzia sul prodotto</a>
       <a href="#resi">Resi e cambi</a>
@@ -857,7 +866,7 @@ function drawer(level, id) {
       <li><a href="#home" data-go="storia">Chi sono</a></li>
       <li><a href="#showroom">Showroom</a></li>
       <li><a href="#home" data-go="brand">I nostri brand</a></li>
-      <li><a href="#carta-regalo">Carta regalo</a></li>
+      <li><a href="#carta-regalo">Gift Card</a></li>
       <li><a href="#eventi">Eventi moda</a></li>
       <li><a href="#recensioni">Recensioni</a></li>
       <li><a href="#sartoria">Sartoria inclusa</a></li>
@@ -949,11 +958,17 @@ const INFO = {
 <p class="rev-note">La recensione arriva a Luca su WhatsApp. La leggiamo e la pubblichiamo qui.</p>
 <p class="rev-msg" id="rev-msg" role="status"></p>
 </form>` },
-  "carta-regalo": { title: "Carta regalo", cta: "Chiedi la carta regalo su WhatsApp", wa: "https://wa.me/393334678099?text=" + encodeURIComponent("Ciao Luca! Vorrei una carta regalo LDL Crew."), text: `<p class="lead">Devi fare un regalo e non sai la taglia o lo stile?</p>
-<p>Con la Carta regalo LDL Crew chi la riceve prenota il suo appuntamento in showroom e sceglie con Luca i capi giusti per sé.</p>
-<h3 class="info-h">Importi</h3><p class="todo">[da chiedere a Luca]</p>
-<h3 class="info-h">Validità</h3><p class="todo">[da chiedere a Luca]</p>
-<h3 class="info-h">Come si riceve</h3><p class="todo">[da chiedere a Luca: in showroom, digitale su WhatsApp o entrambe]</p>` },
+  "carta-regalo": { title: "Gift Card LDL Crew", cta: "Chiedi la Gift Card su WhatsApp", wa: "https://wa.me/393334678099?text=" + encodeURIComponent("Ciao Luca! Vorrei una Gift Card LDL Crew."), text: `<div class="gc" aria-hidden="true"><span class="gc-rib-v"></span><span class="gc-rib-h"></span><span class="gc-logo">LDL<small>CREW</small></span><span class="gc-t">GIFT CARD</span><span class="gc-eur">€</span></div>
+<p class="lead">Vuoi rendere felice qualcuno con un regalo speciale?</p>
+<p>A volte trovare il regalo perfetto non è semplice: taglie, gusti e stili diversi possono rendere difficile la scelta. Con la Gift Card LDL Crew vai sul sicuro: regala la libertà di scegliere ciò che si ama davvero!</p>
+<p>Un pensiero speciale per sorprendere chi vuoi bene, lasciandogli la possibilità di scoprire la collezione LDL Crew, scegliere i propri capi preferiti e creare uno stile che lo rappresenti.</p>
+<p>Scegli tu il valore della Gift Card, in base al tuo budget e all’occasione. Al resto penserà chi la riceve!</p>
+<h3 class="info-h">Importo</h3><p>Sei tu a decidere il valore della Gift Card: puoi scegliere liberamente l’importo che desideri regalare.</p>
+<h3 class="info-h">Validità</h3><p>La Gift Card LDL Crew non ha scadenza. Chi la riceve potrà utilizzarla senza fretta, scegliendo il momento perfetto per concedersi qualcosa di speciale.</p>
+<h3 class="info-h">Come si riceve</h3><p>Puoi scegliere la modalità che preferisci:</p>
+<ul><li><strong>Fisica:</strong> una Gift Card cartacea, elegante e pronta da regalare, con possibilità di consegna.</li><li><strong>Digitale:</strong> una Gift Card online, pratica e veloce, perfetta anche per un regalo dell’ultimo minuto.</li></ul>
+<blockquote>Regala lo stile. Regala LDL Crew.</blockquote>
+<p>Per acquistare la tua Gift Card o ricevere maggiori informazioni, contattaci su WhatsApp. Saremo felici di aiutarti a creare il regalo perfetto!</p>` },
   promo: { title: "Promo", text: `<p class="lead">Promo vere, su capi che ci sono tutto l'anno.</p><div class="grid" id="promo-grid"></div>` },
   componi: { title: "Componi il tuo look", nocta: true, text: `<p class="lead">Scegli un capo per riga, guarda il look completo e mandalo a Luca.</p><div id="cmp"></div>` },
   eventi: { title: "Eventi moda", text: `<p class="lead">Tutti i Fashion Show realizzati ad oggi</p>
@@ -1147,7 +1162,7 @@ function route() {
   const info = INFO[h];
   const inShop = h === "shop" || isAcc || !!col;
   $("#info-view").hidden = !info;
-  const ALIAS = { spedizione: "spedizioni", exchange: "spedizioni" };
+  const ALIAS = { spedizione: "spedizioni", exchange: "spedizioni", "gift-card": "carta-regalo", giftcard: "carta-regalo" };
   if (!info && ALIAS[h]) { location.replace("#" + ALIAS[h]); return; }
   if (info) { const cta = $(".info-cta"); cta.hidden = !!info.nocta; cta.querySelector("span").textContent = info.cta || "Scrivici su WhatsApp"; cta.href = info.wa || "https://wa.me/393334678099"; $("#info-title").textContent = info.title; $("#info-crumb").textContent = info.title; $("#info-body").innerHTML = info.text; }
   $("#home").hidden = inShop || !!info;
