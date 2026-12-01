@@ -462,6 +462,10 @@ body { font-stretch: 125%; background:
 .drawer { bottom: auto !important; height: 100vh; height: 100lvh; overscroll-behavior: contain; }
 .drawer::before { bottom: auto !important; height: 100lvh !important; }
 html.menu-open, html.menu-open body { overflow: hidden; }
+/* col menu aperto il resto del sito sparisce: sotto la barra di Safari si vede solo il fondo scuro */
+html.menu-open, html.menu-open body { background: #0f1012 !important; }
+html.menu-open body > *:not(#drawer):not(script) { visibility: hidden !important; }
+html.menu-open video { visibility: hidden !important; }
 
 .book::before { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent); }
 
