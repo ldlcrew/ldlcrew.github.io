@@ -458,6 +458,10 @@ body { font-stretch: 125%; background:
 .book::after, .shop::after, .drawer::after { display: none !important; }
 /* menu: la scia resta ferma sullo schermo mentre scorri, cosi' non si interrompe */
 .drawer::before { position: fixed !important; inset: 0 !important; height: auto !important; }
+/* menu aperto: copre tutto lo schermo (anche sotto la barra di Safari) e la pagina dietro non scorre */
+.drawer { bottom: auto !important; height: 100vh; height: 100lvh; overscroll-behavior: contain; }
+.drawer::before { bottom: auto !important; height: 100lvh !important; }
+html.menu-open, html.menu-open body { overflow: hidden; }
 
 .book::before { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent); }
 
@@ -865,6 +869,8 @@ $("#look-row").innerHTML = Array.from({ length: 6 }, (_, i) => `<figure class="l
   <span class="ig">${IG}<span>@[cliente]</span></span>
   <div class="item"><span>1 capo LDL</span><a href="#shop">Vedi il capo</a></div></figure>`).join("");
 
+// blocca lo scorrimento della pagina dietro quando il menu e' aperto
+new MutationObserver(() => document.documentElement.classList.toggle("menu-open", !$("#drawer").hidden)).observe(document.getElementById("drawer"), { attributes: true, attributeFilter: ["hidden"] });
 // menu a livelli: principale -> abbigliamento -> tipi di capo
 const CHEV = '<svg class="chev" viewBox="0 0 9 16" aria-hidden="true"><path d="M1 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
 const BACK = '<svg class="chev" viewBox="0 0 9 16" aria-hidden="true"><path d="M8 1L1 8l7 7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
