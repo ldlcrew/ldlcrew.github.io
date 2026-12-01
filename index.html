@@ -465,6 +465,7 @@ body { font-stretch: 125%; background:
 .evs { display: grid; gap: 34px; max-width: 900px; }
 .ev { display: grid; gap: 12px; }
 .ev .info-h { margin: 0; }
+.ev-sub { margin: -4px 0 2px !important; color: #c3c6cc !important; font-size: 15px; line-height: 1.45; }
 .ev video { width: 100%; aspect-ratio: 16 / 9; background: #000; display: block; }
 .ev video.vert { aspect-ratio: 9 / 16; max-width: min(300px, 70%); }
 /* promo */
@@ -1009,14 +1010,13 @@ const INFO = {
   promo: { title: "Promo", text: `<p class="lead">Promo vere, su capi che ci sono tutto l'anno.</p><div class="grid" id="promo-grid"></div>` },
   eventi: { title: "Eventi moda", text: `<p class="lead">Tutti i Fashion Show realizzati ad oggi</p>
 <div class="evs">
-<div class="ev"><h3 class="info-h">Fashion show 1</h3><video controls playsinline preload="none" poster="eventi/fashion-show-1.jpg"><source src="eventi/fashion-show-1.mp4" type="video/mp4"></video><p class="todo">[descrizione da Luca]</p></div>
-<div class="ev"><h3 class="info-h">Fashion show 2</h3><video controls playsinline preload="none" poster="eventi/fashion-show-2.jpg" class="vert"><source src="eventi/fashion-show-2.mp4" type="video/mp4"></video><p class="todo">[descrizione da Luca]</p></div>
-<div class="ev"><h3 class="info-h">Fashion show 3</h3><video controls playsinline preload="none" poster="eventi/fashion-show-3.jpg"><source src="eventi/fashion-show-3.mp4" type="video/mp4"></video><p class="todo">[descrizione da Luca]</p></div>
-<div class="ev"><h3 class="info-h">Fashion show 4</h3><video controls playsinline preload="none" poster="eventi/fashion-show-4.jpg"><source src="eventi/fashion-show-4.mp4" type="video/mp4"></video><p class="todo">[descrizione da Luca]</p></div>
-<div class="ev"><h3 class="info-h">Fashion show 5</h3><video controls playsinline preload="none" poster="eventi/fashion-show-5.jpg"><source src="eventi/fashion-show-5.mp4" type="video/mp4"></video><p class="todo">[descrizione da Luca]</p></div>
-<div class="ev"><h3 class="info-h">Fashion show 6</h3><video controls playsinline preload="none" poster="eventi/fashion-show-6.jpg"><source src="eventi/fashion-show-6.mp4" type="video/mp4"></video><p class="todo">[descrizione da Luca]</p></div>
-<div class="ev"><h3 class="info-h">Fashion show 7</h3><video controls playsinline preload="none" poster="eventi/fashion-show-7.jpg"><source src="eventi/fashion-show-7.mp4" type="video/mp4"></video><p class="todo">[descrizione da Luca]</p></div>
-<div class="ev"><h3 class="info-h">Fashion show 8</h3><video controls playsinline preload="none" poster="eventi/fashion-show-8.jpg" class="vert"><source src="eventi/fashion-show-8.mp4" type="video/mp4"></video><p class="todo">[descrizione da Luca]</p></div>
+<div class="ev"><h3 class="info-h">Fashion Show 1.0</h3><p class="ev-sub">L’inizio di tutto!</p><video controls playsinline preload="none" poster="eventi/fashion-show-2.jpg" class="vert"><source src="eventi/fashion-show-2.mp4" type="video/mp4"></video></div>
+<div class="ev"><h3 class="info-h">Fashion Show 2.0</h3><p class="ev-sub">Villa Rivì.</p><video controls playsinline preload="none" poster="eventi/fashion-show-3.jpg"><source src="eventi/fashion-show-3.mp4" type="video/mp4"></video><video controls playsinline preload="none" poster="eventi/fashion-show-4.jpg"><source src="eventi/fashion-show-4.mp4" type="video/mp4"></video></div>
+<div class="ev"><h3 class="info-h">Fashion Show 3.0</h3><p class="ev-sub">Flash mob in un centro commerciale. Le Vele &amp; Millennium.</p><video controls playsinline preload="none" poster="eventi/fashion-show-8.jpg" class="vert"><source src="eventi/fashion-show-8.mp4" type="video/mp4"></video></div>
+<div class="ev"><h3 class="info-h">Fashion Show 4.0</h3><p class="ev-sub">Primo Air Ship Drop Show in Italia. Dei dirigibili sul cielo di Cagliari, e una sfilata sotto il punto esatto dove si sono fermati in volo.</p><video controls playsinline preload="none" poster="eventi/fashion-show-1.jpg"><source src="eventi/fashion-show-1.mp4" type="video/mp4"></video></div>
+<div class="ev"><h3 class="info-h">Reunion Fashion Show</h3><p class="ev-sub">Pre-eventi.</p><video controls playsinline preload="none" poster="eventi/fashion-show-5.jpg"><source src="eventi/fashion-show-5.mp4" type="video/mp4"></video></div>
+<div class="ev"><h3 class="info-h">Fashion Show 5.0</h3><p class="ev-sub">La Revolution.</p><video controls playsinline preload="none" poster="eventi/fashion-show-7.jpg"><source src="eventi/fashion-show-7.mp4" type="video/mp4"></video></div>
+<div class="ev"><h3 class="info-h">Fashion Show 6.0</h3><video controls playsinline preload="none" poster="eventi/fashion-show-6.jpg"><source src="eventi/fashion-show-6.mp4" type="video/mp4"></video></div>
 </div>` },
   showroom: { title: "Showroom", text: `<p class="lead">Ti aspettiamo in showroom.</p>
 <p>Uno spazio privato, pensato per provare i capi con calma e con attenzione. Si entra solo su appuntamento: ricevo al massimo una o due persone all'ora, per dedicare a ognuno il tempo giusto.</p>
