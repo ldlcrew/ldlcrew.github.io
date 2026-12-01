@@ -459,7 +459,7 @@ body { font-stretch: 125%; background:
 /* menu: la scia resta ferma sullo schermo mentre scorri, cosi' non si interrompe */
 .drawer::before { position: fixed !important; inset: 0 !important; height: auto !important; }
 /* menu aperto: copre tutto lo schermo (anche sotto la barra di Safari) e la pagina dietro non scorre */
-.drawer { bottom: auto !important; height: 100vh; height: 100lvh; overscroll-behavior: contain; }
+.drawer { bottom: auto !important; height: 100vh; height: 100dvh; overscroll-behavior: contain; padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px)); }
 .drawer::before { bottom: auto !important; height: 100lvh !important; }
 html.menu-open, html.menu-open body { overflow: hidden; }
 /* col menu aperto il resto del sito sparisce: sotto la barra di Safari si vede solo il fondo scuro */
