@@ -230,6 +230,9 @@ footer h4 { margin: 0 0 6px; font-size: 14px; font-weight: 500; text-transform: 
 /* pagina shop */
 .shop { padding-top: 136px; padding-bottom: var(--section); }
 .shop .crumbs { font-size: 13px; color: var(--muted); }
+.shop-back { display: inline-flex; align-items: center; gap: 10px; margin: 14px 0 -4px; padding: 6px 0; font-size: 14px; color: #c3c6cc; text-decoration: none; }
+.shop-back svg { width: 9px; height: 16px; flex: none; color: #81d8d0; }
+.shop-back:hover span { color: #81d8d0; }
 .shop .crumbs a:hover { color: var(--black); }
 .shop h1 { font-family: var(--serif); font-size: clamp(32px, 3.4vw, 48px); line-height: 1; text-transform: uppercase; padding: 12px 0 22px; }
 .tabs { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; padding-block: 12px; border-top: 1px solid var(--ph); }
@@ -702,6 +705,7 @@ html.pv-open, html.pv-open body { overflow: hidden; }
 <main id="shop-view" hidden>
   <div class="page shop">
     <div class="crumbs" id="crumbs"></div>
+    <a class="shop-back" id="shop-back" href="#home"></a>
     <h1 id="shop-title">Abbigliamento</h1>
     <ul class="mlist" id="tiles"></ul>
     <div class="grid" id="shop-grid"></div>
@@ -968,6 +972,13 @@ function renderShop(isAcc) {
     $("#shop-grid").innerHTML = itemsFor(col.id, l2, 8).join("");
   }
   $("#crumbs").innerHTML = crumbs.join(" / ");
+  // freccia per tornare indietro di un livello
+  const bkEl = $("#shop-back");
+  let bHref = "#home", bLabel = "Home", bData = false;
+  if (col && l2 !== "tutti" && col.subs.length > 1) { bHref = "#" + col.id; bLabel = col.name; bData = true; }
+  else if (col) { bHref = "#shop"; bLabel = "Abbigliamento"; }
+  bkEl.setAttribute("href", bHref); bkEl.toggleAttribute("data-back", bData);
+  bkEl.innerHTML = `<svg viewBox="0 0 9 16" aria-hidden="true"><path d="M8 1L1 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>${bLabel}</span>`;
 }
 
 // recensioni: arrivano a Luca su WhatsApp dal modulo, lui le legge e quelle approvate si aggiungono qui
