@@ -723,6 +723,7 @@ html.pv-open, html.pv-open body { overflow: hidden; }
       <a href="#sartoria">Sartoria inclusa</a>
       <a href="#garanzia">Garanzia sul prodotto</a>
       <a href="#resi">Resi e cambi</a>
+      <a href="#lavaggio">Lavaggio</a>
       <a href="#spedizioni">Spedizioni</a>
     </div>
     <div class="f-col">
@@ -801,7 +802,22 @@ const PRODUCTS = [
   { id: "tshirt-lupetto-moro", name: "T-shirt lupetto moro", cat: "tshirt", sub: "T-shirt", img: "tshirt-lupetto-moro.jpg" },
   { id: "tshirt-lupetto-verde-bottiglia", name: "T-shirt lupetto verde bottiglia", cat: "tshirt", sub: "T-shirt", img: "tshirt-lupetto-verde-bottiglia.jpg" },
   { id: "tshirt-lupetto-tortora", name: "T-shirt lupetto tortora", cat: "tshirt", sub: "T-shirt", img: "tshirt-lupetto-tortora.jpg" },
-  { id: "tshirt-lupetto-black", name: "T-shirt lupetto black", cat: "tshirt", sub: "T-shirt", img: "tshirt-lupetto-black.jpg" }
+  { id: "tshirt-lupetto-black", name: "T-shirt lupetto black", cat: "tshirt", sub: "T-shirt", img: "tshirt-lupetto-black.jpg" },
+  { id: "tuta-zip-collo-alto-cargo-black", name: "Tuta zip collo alto e pantalone cargo black", cat: "felpe-tute", sub: "Tuta", img: "tuta-zip-collo-alto-cargo-black.jpg" },
+  { id: "tuta-felpa-zip-cappuccio-bordeaux", name: "Tuta felpa zip con cappuccio bordeaux", cat: "felpe-tute", sub: "Tuta", img: "tuta-felpa-zip-cappuccio-bordeaux.jpg" },
+  { id: "panta-fondo-ampio-pinces-black", name: "Panta fondo ampio con pinces black", cat: "pantaloni", sub: "Panta fondo ampio", img: "panta-fondo-ampio-pinces-black.jpg" },
+  { id: "panta-fondo-ampio-pinces-moro", name: "Panta fondo ampio con pinces moro", cat: "pantaloni", sub: "Panta fondo ampio", img: "panta-fondo-ampio-pinces-moro.jpg" },
+  { id: "giacca-cappuccio-principe-di-galles", name: "Giacca con cappuccio principe di Galles", cat: "capispalla", sub: "Cappotti", img: "giacca-cappuccio-principe-di-galles.jpg" },
+  { id: "cappotto-cappuccio-cammello", name: "Cappotto con cappuccio cammello", cat: "capispalla", sub: "Cappotti", img: "cappotto-cappuccio-cammello.jpg" },
+  { id: "cappotto-cappuccio-grigio-blu", name: "Cappotto con cappuccio grigio blu", cat: "capispalla", sub: "Cappotti", img: "cappotto-cappuccio-grigio-blu.jpg" },
+  { id: "cappotto-monopetto-black", name: "Cappotto monopetto black", cat: "capispalla", sub: "Cappotti", img: "cappotto-monopetto-black.jpg" },
+  { id: "abito-sartoriale-verde-salvia", name: "Abito sartoriale verde salvia", cat: "abiti", sub: "Abiti sartoriali", img: "abito-sartoriale-verde-salvia.jpg" },
+  { id: "abito-sartoriale-tre-pezzi-bordeaux", name: "Abito sartoriale tre pezzi bordeaux", cat: "abiti", sub: "Abiti sartoriali", img: "abito-sartoriale-tre-pezzi-bordeaux.jpg" },
+  { id: "bomber-a-quadri", name: "Bomber a quadri", cat: "capispalla", sub: "Bomber", img: "bomber-a-quadri.jpg" },
+  { id: "cardigan-fucsia-sfumato", name: "Cardigan fucsia sfumato", cat: "maglieria", sub: "Cardigan", img: "cardigan-fucsia-sfumato.jpg" },
+  { id: "tshirt-over-antracite", name: "T-shirt over antracite", cat: "tshirt", sub: "T-shirt over", img: "tshirt-over-antracite.jpg" },
+  { id: "chiodo-pelle-moro", name: "Chiodo in pelle moro", cat: "capispalla", sub: "Chiodi", img: "chiodo-pelle-moro.jpg" },
+  { id: "chiodo-pelle-black", name: "Chiodo in pelle black", cat: "capispalla", sub: "Chiodi", img: "chiodo-pelle-black.jpg" }
 ];
 const $ = (s) => document.querySelector(s);
 const picked = new Set();
@@ -872,6 +888,7 @@ function drawer(level, id) {
       <li><a href="#spedizioni">Spedizioni</a></li>
       <li><a href="#garanzia">Garanzia sul prodotto</a></li>
       <li><a href="#resi">Resi e cambi</a></li>
+      <li><a href="#lavaggio">Lavaggio</a></li>
     </ul>
     <ul class="dlist small page">
       <li><a href="https://www.instagram.com/luca_di_laura/" target="_blank" rel="noopener">Instagram</a></li>
@@ -940,7 +957,33 @@ function renderShop(isAcc) {
 // esempio: { nome: "Marco", citta: "Cagliari", stelle: 5, testo: "...", data: "dicembre 2026" }
 const REVIEWS = [];
 const INFO = {
-  recensioni: { title: "Recensioni", nocta: true, text: `<p class="lead">Sei stato da noi? Raccontaci com'è andata.</p><div id="rev-list"></div>
+  lavaggio: { title: "Lavaggio", cta: "Hai una domanda? Scrivimi su WhatsApp", text: `<p class="lead">Come prendersi cura dei propri capi</p>
+<p>A quanti gradi lavate i vostri capi?</p>
+<p>Potete acquistare anche un maglione in cashmere di altissima qualità, ma se non vi prendete cura di lui nel modo corretto, rischiate di comprometterne le caratteristiche e di vanificare il vostro investimento.</p>
+<p>Un capo d’abbigliamento non si rovina necessariamente perché è realizzato male o perché presenta un tessuto di scarsa qualità. Che si tratti di un marchio di lusso, di una grande catena commerciale o di un piccolo negozio indipendente, questo principio vale per qualsiasi indumento.</p>
+<p>Molto spesso, infatti, sono proprio le abitudini di lavaggio e di asciugatura a compromettere la durata e l’aspetto dei nostri capi.</p>
+<p>Ma come si lavano correttamente?</p>
+<p>Partiamo da alcuni accorgimenti fondamentali.</p>
+<h3 class="info-h">1. La temperatura di lavaggio</h3>
+<p>Perché lavare abitualmente a 40° o 60°?</p>
+<p>Per la maggior parte dei capi che utilizziamo quotidianamente, un lavaggio a 30° è più che sufficiente, sempre nel rispetto delle indicazioni riportate sull’etichetta.</p>
+<p>In questo modo si riduce il consumo energetico e, soprattutto, si sottopongono le fibre tessili a uno stress termico minore, contribuendo a preservarne la qualità nel tempo.</p>
+<h3 class="info-h">2. L’utilizzo dell’asciugatrice</h3>
+<p>Per quanto sia uno degli elettrodomestici più comodi e pratici, l’asciugatrice richiede alcune attenzioni.</p>
+<p>Il calore e il movimento meccanico possono infatti sottoporre le fibre a uno stress eccessivo, favorendo il restringimento di alcuni materiali e accelerando il deterioramento dei tessuti.</p>
+<p>Il mio consiglio è quello di non sottovalutare la scelta di questo elettrodomestico: se ritenete indispensabile utilizzarlo, investite in un modello di qualità, dotato di programmi specifici e delicati, e verificate sempre che il capo sia compatibile con l’asciugatura in macchina.</p>
+<h3 class="info-h">3. Lavare i capi al rovescio</h3>
+<p>Un’altra piccola accortezza consiste nel girare i capi al rovescio prima di inserirli in lavatrice, soprattutto quando si tratta di indumenti scuri, colorati o con stampe.</p>
+<p>Non si tratta di una soluzione miracolosa, ma è un semplice accorgimento che aiuta a proteggere le superfici dei tessuti, le stampe e l’aspetto originale dei colori.</p>
+<h3 class="info-h">In conclusione</h3>
+<p>Potete investire centinaia di euro nell’acquisto di capi d’abbigliamento di qualità, ma senza le corrette abitudini di lavaggio e manutenzione rischiate di compromettere il vostro investimento.</p>
+<p>La qualità di un capo non si misura soltanto al momento dell’acquisto, ma anche nella sua capacità di mantenersi bello e funzionale nel tempo.</p>
+<blockquote>Prendersene cura nel modo giusto è il primo passo per farlo durare più a lungo.</blockquote>
+<p>Spero di avervi chiarito qualche dubbio e di esservi stato utile. Per qualsiasi domanda o ulteriore consiglio, non esitate a contattarmi.</p>` },
+  recensioni: { title: "Recensioni", nocta: true, text: `<p class="lead">Hai avuto un’esperienza con LDL CREW?</p>
+<p>La tua opinione per noi è importante. Raccontaci com’è andata e condividi la tua esperienza: il tuo feedback può aiutare altre persone a conoscerci e a scegliere con maggiore consapevolezza.</p>
+<p>Ma soprattutto, è un’opportunità per me di ascoltare il tuo punto di vista, capire cosa sto facendo bene e individuare gli aspetti in cui posso migliorare.</p>
+<blockquote>Ogni opinione è un’occasione per crescere.</blockquote><div id="rev-list"></div>
 <form class="rev-form" id="rev-form">
 <h3 class="info-h">Lascia la tua recensione</h3>
 <div class="rev-stars" role="radiogroup" aria-label="Voto">${[1,2,3,4,5].map(n => `<button type="button" data-star="${n}" aria-label="${n} stelle" aria-checked="false" role="radio">★</button>`).join("")}</div>
