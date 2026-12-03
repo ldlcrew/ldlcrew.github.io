@@ -276,13 +276,16 @@ footer h4 { margin: 0 0 6px; font-size: 14px; font-weight: 500; text-transform: 
 /* sartoria, video fatto a mano */
 .craft { position: relative; margin-top: var(--section); color: var(--onimg); background: var(--night); }
 .craft-media .ph { height: 540px; }
+.craft-video { display: block; width: 100%; height: 540px; object-fit: cover; object-position: 60% 50%; }
+.craft-media { position: relative; }
+.craft-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgb(12 13 15 / .65) 0%, rgb(12 13 15 / 0) 25%, rgb(12 13 15 / 0) 55%, rgb(12 13 15 / .85) 100%); }
 .craft-media .ph::after { content: ""; }
 .craft .play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border: 1px solid rgb(255 255 255 / .6); border-radius: 50%; }
 .craft .play::before { content: ""; position: absolute; left: 26px; top: 21px; border-left: 16px solid rgb(255 255 255 / .8); border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
 .craft .loc { position: absolute; top: 18px; right: max(var(--page), env(safe-area-inset-right, 0px)); display: flex; gap: 18px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
 .craft h2 { position: absolute; left: max(var(--page), env(safe-area-inset-left, 0px)); right: max(var(--page), env(safe-area-inset-right, 0px)); bottom: 20px; font-family: var(--serif); font-size: clamp(40px, 3.8vw, 54px); line-height: 1; text-transform: uppercase; }
 .craft-media .ph .what { top: auto; bottom: 120px; max-width: 320px; }
-@media (max-width: 767px) { .craft-media .ph { height: 520px; } .craft .loc { left: max(var(--page), env(safe-area-inset-left, 0px)); justify-content: flex-end; } }
+@media (max-width: 767px) { .craft-video { height: 520px; } .craft-media .ph { height: 520px; } .craft .loc { left: max(var(--page), env(safe-area-inset-left, 0px)); justify-content: flex-end; } }
 
 /* prenota */
 .book { padding-bottom: var(--section); }
@@ -662,7 +665,7 @@ html.pv-open, html.pv-open body { overflow: hidden; }
   </section>
 
   <div class="craft" id="sartoria-video">
-    <div class="craft-media"><div class="ph dark"><span class="what">Video: la macchina da cucire della sartoria, mani che fanno un orlo. In loop, senza audio</span></div><span class="play" aria-hidden="true"></span></div>
+    <div class="craft-media"><video class="craft-video" autoplay muted loop playsinline preload="metadata" poster="foto/sartoria.jpg" aria-hidden="true"><source src="foto/sartoria.mp4" type="video/mp4"></video></div>
     <div class="loc"><span>Sartoria inclusa</span><span>Fatto a mano</span></div>
     <h2>Sartoria inclusa.<br>Ogni orlo, fatto a mano.</h2>
   </div>
