@@ -526,6 +526,8 @@ html.pv-open, html.pv-open body { overflow: hidden; }
 .pv-track { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; display: flex; flex-direction: column; gap: 2px; }
 .pv-track::-webkit-scrollbar { display: none; }
 .pv-slide { position: relative; flex: none; width: 100%; max-width: 640px; margin: 0 auto; overflow: hidden; background: #eceef0; cursor: zoom-in; }
+.pv-vid { cursor: default; background: #000; }
+.pv-vid video { display: block; width: 100%; height: auto; max-height: 80vh; background: #000; }
 .pv-slide img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
 .zv { position: fixed; inset: 0; z-index: 210; background: #fff; }
 .zv[hidden] { display: none; }
@@ -841,14 +843,35 @@ const PRODUCTS = [
   { id: "cardigan-fucsia-sfumato", name: "Cardigan fucsia sfumato", cat: "maglieria", sub: "Cardigan", img: "cardigan-fucsia-sfumato.jpg" },
   { id: "tshirt-over-antracite", name: "T-shirt over antracite", cat: "tshirt", sub: "T-shirt over", img: "tshirt-over-antracite.jpg" },
   { id: "chiodo-pelle-moro", name: "Chiodo in pelle moro", cat: "capispalla", sub: "Chiodi", img: "chiodo-pelle-moro.jpg" },
-  { id: "chiodo-pelle-black", name: "Chiodo in pelle black", cat: "capispalla", sub: "Chiodi", img: "chiodo-pelle-black.jpg" }
+  { id: "chiodo-pelle-black", name: "Chiodo in pelle black", cat: "capispalla", sub: "Chiodi", img: "chiodo-pelle-black.jpg" },
+  { id: "pantaloni-cargo-baggy-fit-camouflage-muccato", name: "Pantaloni cargo baggy fit camouflage muccato", cat: "pantaloni", sub: "Pantaloni cargo", img: "pantaloni-cargo-baggy-fit-camouflage-muccato.jpg", gallery: ["foto/pantaloni-cargo-baggy-fit-camouflage-muccato-1.jpg"], video: "video/pantaloni-cargo-baggy-fit-camouflage-muccato.mp4" },
+  { id: "pantaloni-cargo-di-njb-polsino-finale-beige", name: "Pantaloni cargo di NJB polsino finale beige", cat: "pantaloni", sub: "Pantaloni cargo", img: "pantaloni-cargo-di-njb-polsino-finale-beige.jpg", gallery: ["foto/pantaloni-cargo-di-njb-polsino-finale-beige-1.jpg", "foto/pantaloni-cargo-di-njb-polsino-finale-beige-2.jpg"], video: "video/pantaloni-cargo-di-njb-polsino-finale-beige.mp4" },
+  { id: "pantaloni-cargo-di-njb-polsino-finale-sky", name: "Pantaloni cargo di NJB polsino finale sky", cat: "pantaloni", sub: "Pantaloni cargo", img: "pantaloni-cargo-di-njb-polsino-finale-sky.jpg", gallery: ["foto/pantaloni-cargo-di-njb-polsino-finale-sky-1.jpg", "foto/pantaloni-cargo-di-njb-polsino-finale-sky-2.jpg"], video: "video/pantaloni-cargo-di-njb-polsino-finale-sky.mp4" },
+  { id: "pantaloni-cargo-polsino-finale-camouflage", name: "Pantaloni cargo polsino finale camouflage", cat: "pantaloni", sub: "Pantaloni cargo", img: "pantaloni-cargo-polsino-finale-camouflage.jpg", gallery: ["foto/pantaloni-cargo-polsino-finale-camouflage-1.jpg", "foto/pantaloni-cargo-polsino-finale-camouflage-2.jpg", "foto/pantaloni-cargo-polsino-finale-camouflage-3.jpg"], video: "video/pantaloni-cargo-polsino-finale-camouflage.mp4" },
+  { id: "pantaloni-cargo-polsino-finale-military", name: "Pantaloni cargo polsino finale military", cat: "pantaloni", sub: "Pantaloni cargo", img: "pantaloni-cargo-polsino-finale-military.jpg", gallery: ["foto/pantaloni-cargo-polsino-finale-military-1.jpg", "foto/pantaloni-cargo-polsino-finale-military-2.jpg", "foto/pantaloni-cargo-polsino-finale-military-3.jpg"], video: "video/pantaloni-cargo-polsino-finale-military.mp4" },
+  { id: "pantaloni-jogger-over-polsino-finale-verdone", name: "Pantaloni jogger over polsino finale Verdone", cat: "pantaloni", sub: "Pantaloni jogger", img: "pantaloni-jogger-over-polsino-finale-verdone.jpg", gallery: ["foto/pantaloni-jogger-over-polsino-finale-verdone-1.jpg", "foto/pantaloni-jogger-over-polsino-finale-verdone-2.jpg"], video: "video/pantaloni-jogger-over-polsino-finale-verdone.mp4" },
+  { id: "pantaloni-jogger-polsino-finale-black", name: "Pantaloni jogger polsino finale Black", cat: "pantaloni", sub: "Pantaloni jogger", img: "pantaloni-jogger-polsino-finale-black.jpg", gallery: ["foto/pantaloni-jogger-polsino-finale-black-1.jpg", "foto/pantaloni-jogger-polsino-finale-black-2.jpg", "foto/pantaloni-jogger-polsino-finale-black-3.jpg"], video: "video/pantaloni-jogger-polsino-finale-black.mp4" },
+  { id: "pantaloni-jogger-polsino-finale-grigio", name: "Pantaloni jogger polsino finale Grigio", cat: "pantaloni", sub: "Pantaloni jogger", img: "pantaloni-jogger-polsino-finale-grigio.jpg", gallery: ["foto/pantaloni-jogger-polsino-finale-grigio-1.jpg", "foto/pantaloni-jogger-polsino-finale-grigio-2.jpg"], video: "video/pantaloni-jogger-polsino-finale-grigio.mp4" },
+  { id: "piumino-antony-morato-blu", name: "Piumino Antony Morato Blu", cat: "capispalla", sub: "Piumini", img: "piumino-antony-morato-blu.jpg", gallery: ["foto/piumino-antony-morato-blu-1.jpg", "foto/piumino-antony-morato-blu-2.jpg", "foto/piumino-antony-morato-blu-3.jpg"], video: "video/piumino-antony-morato-blu.mp4" },
+  { id: "piumino-antony-morato-silver", name: "Piumino Antony Morato Silver", cat: "capispalla", sub: "Piumini", img: "piumino-antony-morato-silver.jpg", gallery: ["foto/piumino-antony-morato-silver-1.jpg", "foto/piumino-antony-morato-silver-2.jpg"], video: "video/piumino-antony-morato-silver.mp4" },
+  { id: "piumino-antony-morato-verde-bosco", name: "Piumino Antony Morato Verde Bosco", cat: "capispalla", sub: "Piumini", img: "piumino-antony-morato-verde-bosco.jpg", gallery: ["foto/piumino-antony-morato-verde-bosco-1.jpg", "foto/piumino-antony-morato-verde-bosco-2.jpg"], video: "video/piumino-antony-morato-verde-bosco.mp4" },
+  { id: "piumino-gianni-lupo-silver", name: "Piumino Gianni Lupo Silver", cat: "capispalla", sub: "Piumini", img: "piumino-gianni-lupo-silver.jpg", gallery: ["foto/piumino-gianni-lupo-silver-1.jpg", "foto/piumino-gianni-lupo-silver-2.jpg", "foto/piumino-gianni-lupo-silver-3.jpg"], video: "video/piumino-gianni-lupo-silver.mp4" },
+  { id: "piumino-icon-black", name: "Piumino Icon Black", cat: "capispalla", sub: "Piumini", img: "piumino-icon-black.jpg", gallery: ["foto/piumino-icon-black-1.jpg", "foto/piumino-icon-black-2.jpg", "foto/piumino-icon-black-3.jpg"], video: "video/piumino-icon-black.mp4" },
+  { id: "piumino-seinse-bordeaux", name: "Piumino Seinse Bordeaux", cat: "capispalla", sub: "Piumini", img: "piumino-seinse-bordeaux.jpg", gallery: ["foto/piumino-seinse-bordeaux-1.jpg", "foto/piumino-seinse-bordeaux-2.jpg", "foto/piumino-seinse-bordeaux-3.jpg"], video: "video/piumino-seinse-bordeaux.mp4" },
+  { id: "piumino-seinse-nero", name: "Piumino Seinse Nero", cat: "capispalla", sub: "Piumini", img: "piumino-seinse-nero.jpg", gallery: ["foto/piumino-seinse-nero-1.jpg", "foto/piumino-seinse-nero-2.jpg", "foto/piumino-seinse-nero-3.jpg"], video: "video/piumino-seinse-nero.mp4" },
+  { id: "piumino-seinse-silver", name: "Piumino Seinse Silver", cat: "capispalla", sub: "Piumini", img: "piumino-seinse-silver.jpg", gallery: ["foto/piumino-seinse-silver-1.jpg", "foto/piumino-seinse-silver-2.jpg", "foto/piumino-seinse-silver-3.jpg"], video: "video/piumino-seinse-silver.mp4" },
+  { id: "jacket-in-ecopelle-black", name: "Jacket in ecopelle black", cat: "capispalla", sub: "Jacket", img: "jacket-in-ecopelle-black.jpg" },
+  { id: "jacket-in-panno-grigio", name: "Jacket in panno grigio", cat: "capispalla", sub: "Jacket", img: "jacket-in-panno-grigio.jpg" },
+  { id: "polo-maniche-lunghe-moro", name: "Polo maniche lunghe moro", cat: "maglieria", sub: "Polo maniche lunghe", img: "polo-maniche-lunghe-moro.jpg" },
+  { id: "polo-maniche-lunghe-panna", name: "Polo maniche lunghe panna", cat: "maglieria", sub: "Polo maniche lunghe", img: "polo-maniche-lunghe-panna.jpg" },
+  { id: "polo-maniche-lunghe-black", name: "Polo maniche lunghe black", cat: "maglieria", sub: "Polo maniche lunghe", img: "polo-maniche-lunghe-black.jpg" }
 ];
 const $ = (s) => document.querySelector(s);
 const picked = new Set();
 const pickedInfo = new Map();
 function realCard(p) {
   const on = picked.has(p.id);
-  return `<article class="prod"><div class="ph has-img">${p.promo ? '<span class="new promo-tag">Promo</span>' : ""}${p.gallery ? `<span class="ph-count">${p.gallery.length + 1} foto</span>` : ""}<button type="button" class="ph-open" data-view="${p.id}" aria-label="Guarda le foto di ${p.name}"></button><img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async">
+  return `<article class="prod"><div class="ph has-img">${p.promo ? '<span class="new promo-tag">Promo</span>' : ""}${p.gallery || p.video ? `<span class="ph-count">${(p.gallery || []).length + 1} foto${p.video ? " + video" : ""}</span>` : ""}<button type="button" class="ph-open" data-view="${p.id}" aria-label="Guarda le foto di ${p.name}"></button><img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async">
     <button class="pick" type="button" data-key="${p.id}" data-label="${p.name}${priceText(p)}" aria-pressed="${on}">${on ? "Preselezionato" : "Preseleziona"}</button></div>
     <div class="info"><div>${p.name}</div>${p.note ? `<div class="p">${p.note}</div>` : ""}${priceHtml(p)}</div></article>`;
 }
@@ -1174,6 +1197,7 @@ function openViewer(id) {
   const p = PRODUCTS.find(x => x.id === id); if (!p) return;
   pvList = [...(p.gallery || []), p.img];
   pvTrack.innerHTML = pvList.map((src, i) => `<div class="pv-slide"><img src="${src}" alt="${p.name}, foto ${i + 1}" ${i ? 'loading="lazy"' : ""} draggable="false"></div>`).join("");
+  if (p.video) { pvList.push(p.video); pvTrack.insertAdjacentHTML("beforeend", `<div class="pv-slide pv-vid"><video controls playsinline preload="none" poster="${p.video.replace(/\.mp4$/, ".jpg")}"><source src="${p.video}" type="video/mp4"></video></div>`); }
   pvTrack.querySelectorAll("img").forEach(im => im.addEventListener("load", pvCount, { once: true }));
   $("#pv-hint").textContent = pvList.length > 1 ? "Scorri in giù · tocca per ingrandire" : "Tocca la foto per ingrandire";
   $("#pv-name").textContent = p.name;
@@ -1182,7 +1206,7 @@ function openViewer(id) {
   pv.classList.toggle("single", pvList.length < 2);
   pv.hidden = false; document.documentElement.classList.add("pv-open"); pvTrack.scrollTop = 0; pvCount(); $("#pv-x").focus();
 }
-function closeViewer() { closeZoom(); pv.hidden = true; document.documentElement.classList.remove("pv-open"); pvTrack.innerHTML = ""; }
+function closeViewer() { pvTrack.querySelectorAll("video").forEach(v => v.pause()); closeZoom(); pv.hidden = true; document.documentElement.classList.remove("pv-open"); pvTrack.innerHTML = ""; }
 const pvSlides = () => [...pvTrack.children];
 const pvIndex = () => { if (pvTrack.scrollTop < 5) return 0; const t = pvTrack.scrollTop + pvTrack.clientHeight / 3; let k = 0; pvSlides().forEach((el, i) => { if (el.offsetTop - pvTrack.offsetTop <= t) k = i; }); return k; };
 const pvGo = (i) => { const el = pvSlides()[Math.max(0, Math.min(pvList.length - 1, i))]; if (el) pvTrack.scrollTo({ top: el.offsetTop - pvTrack.offsetTop, behavior: "smooth" }); };
