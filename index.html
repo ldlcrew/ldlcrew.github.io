@@ -1222,7 +1222,7 @@ function openViewer(id) {
   const p = PRODUCTS.find(x => x.id === id); if (!p) return;
   pvList = [...(p.gallery || []), p.img];
   pvTrack.innerHTML = pvList.map((src, i) => `<div class="pv-slide"><img src="${src}" alt="${p.name}, foto ${i + 1}" ${i ? 'loading="lazy"' : ""} draggable="false"></div>`).join("");
-  if (p.video) { pvList.push(p.video); pvTrack.insertAdjacentHTML("beforeend", `<div class="pv-slide pv-vid"><video controls playsinline preload="none" poster="${p.video.replace(/\.mp4$/, ".jpg")}"><source src="${p.video}" type="video/mp4"></video></div>`); }
+  if (p.video) { pvList.push(p.video); pvTrack.insertAdjacentHTML("beforeend", `<div class="pv-slide pv-vid"><video controls muted playsinline preload="none" poster="${p.video.replace(/\.mp4$/, ".jpg")}"><source src="${p.video}?v=2" type="video/mp4"></video></div>`); }
   pvTrack.querySelectorAll("img").forEach(im => im.addEventListener("load", pvCount, { once: true }));
   $("#pv-hint").textContent = pvList.length > 1 ? "Scorri in giù · tocca per ingrandire" : "Tocca la foto per ingrandire";
   $("#pv-name").textContent = p.name;
