@@ -578,6 +578,8 @@ html.pv-open, html.pv-open body { overflow: hidden; }
 .sr-vid video { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (min-width: 900px) { .sr-gal { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sr-vid { aspect-ratio: 16 / 9; } }
 #pv.nopick #pv-pick { display: none !important; }
+.sr-vid { position: relative; cursor: pointer; }
+.sr-vid.tap::after { content: ""; position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: rgb(129 216 208 / .9) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M8 5v14l11-7z%22 fill=%22%230c0d0f%22/%3E%3C/svg%3E") center / 26px no-repeat; }
 </style>
 </head>
 <body>
@@ -881,10 +883,10 @@ const PRODUCTS = [
   { id: "polo-maniche-lunghe-moro", name: "Polo maniche lunghe moro", cat: "maglieria", sub: "Polo maniche lunghe", img: "polo-maniche-lunghe-moro.jpg" },
   { id: "polo-maniche-lunghe-panna", name: "Polo maniche lunghe panna", cat: "maglieria", sub: "Polo maniche lunghe", img: "polo-maniche-lunghe-panna.jpg" },
   { id: "polo-maniche-lunghe-black", name: "Polo maniche lunghe black", cat: "maglieria", sub: "Polo maniche lunghe", img: "polo-maniche-lunghe-black.jpg" },
-  { id: "abito-crop-fit-tokyocouture-nero", name: "Abito crop fit Tokyocouture Nero", cat: "abiti", sub: "Abiti sartoriali", img: "abito-crop-fit-tokyocouture-nero.jpg" },
-  { id: "abito-crop-fit-tokyocouture-grigio", name: "Abito crop fit Tokyocouture Grigio", cat: "abiti", sub: "Abiti sartoriali", img: "abito-crop-fit-tokyocouture-grigio.jpg" },
+  { id: "abito-crop-fit-tokyocouture-nero", name: "Abito crop fit Tokyocouture Nero", cat: "abiti", sub: "Abiti over", img: "abito-crop-fit-tokyocouture-nero.jpg" },
+  { id: "abito-crop-fit-tokyocouture-grigio", name: "Abito crop fit Tokyocouture Grigio", cat: "abiti", sub: "Abiti over", img: "abito-crop-fit-tokyocouture-grigio.jpg" },
   { id: "abito-over-malaga-moro", name: "Abito over Malaga Moro", cat: "abiti", sub: "Abiti over", img: "abito-over-malaga-moro.jpg" },
-  { id: "abito-crop-fit-copenaghen-panna", name: "Abito crop fit Copenaghen Panna", cat: "abiti", sub: "Abiti sartoriali", img: "abito-crop-fit-copenaghen-panna.jpg" }
+  { id: "abito-crop-fit-copenaghen-panna", name: "Abito crop fit Copenaghen Panna", cat: "abiti", sub: "Abiti over", img: "abito-crop-fit-copenaghen-panna.jpg" }
 ];
 const $ = (s) => document.querySelector(s);
 const picked = new Set();
@@ -1184,8 +1186,12 @@ const INFO = {
 <p>Ed è proprio per questo che vogliamo che il tuo investimento sia tutelato e che tu possa acquistare con la consapevolezza di non essere lasciato solo dopo aver effettuato il tuo acquisto.</p>` },
 };
 // video degli eventi: si fermano quando cambi pagina o metti il sito in background, e ne suona uno alla volta
-const stopVideos = (except) => document.querySelectorAll("#info-body video").forEach(v => { if (v !== except && !v.paused) v.pause(); });
-document.addEventListener("play", (e) => { if (e.target.closest && e.target.closest("#info-body")) stopVideos(e.target); }, true);
+const stopVideos = (except) => document.querySelectorAll("#info-body video:not(.sr-vid video)").forEach(v => { if (v !== except && !v.paused) v.pause(); });
+document.addEventListener("play", (e) => { if (e.target.closest && e.target.closest("#info-body") && !e.target.closest(".sr-vid")) stopVideos(e.target); }, true);
+// video dello showroom: girano da soli quando si vedono (anche su iPhone), si fermano quando escono dallo schermo
+const srObs = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach(en => { const v = en.target; if (en.isIntersecting) { v.muted = true; const pr = v.play(); if (pr) pr.catch(() => v.closest(".sr-vid").classList.add("tap")); } else v.pause(); }), { threshold: .25 }) : null;
+const srWatch = () => document.querySelectorAll(".sr-vid video").forEach(v => { v.muted = true; v.playsInline = true; if (srObs) srObs.observe(v); });
+document.addEventListener("click", (e) => { const b = e.target.closest(".sr-vid"); if (!b) return; const v = b.querySelector("video"); v.muted = true; v.play(); b.classList.remove("tap"); });
 document.addEventListener("visibilitychange", () => { if (document.hidden) stopVideos(); });
 window.addEventListener("pagehide", () => stopVideos());
 let revStars = 0;
@@ -1281,7 +1287,7 @@ function route() {
   $("#info-view").hidden = !info;
   const ALIAS = { spedizione: "spedizioni", exchange: "spedizioni", "gift-card": "carta-regalo", giftcard: "carta-regalo" };
   if (!info && ALIAS[h]) { location.replace("#" + ALIAS[h]); return; }
-  if (info) { const cta = $(".info-cta"); cta.hidden = !!info.nocta; cta.querySelector("span").textContent = info.cta || "Scrivici su WhatsApp"; cta.href = info.wa || "https://wa.me/393334678099"; $("#info-title").textContent = info.title; $("#info-crumb").textContent = info.title; $("#info-body").innerHTML = info.text; }
+  if (info) { const cta = $(".info-cta"); cta.hidden = !!info.nocta; cta.querySelector("span").textContent = info.cta || "Scrivici su WhatsApp"; cta.href = info.wa || "https://wa.me/393334678099"; $("#info-title").textContent = info.title; $("#info-crumb").textContent = info.title; $("#info-body").innerHTML = info.text; srWatch(); }
   $("#home").hidden = inShop || !!info;
   $("#shop-view").hidden = !inShop;
   $("#drawer").hidden = true;
