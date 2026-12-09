@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 860" preserveAspectRatio="xMidYMin slice">
+<defs>
+<filter id="b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>
+<filter id="b2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="b3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.4"/></filter>
+<linearGradient id="hl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity=".9"/><stop offset=".6" stop-color="#9ff0e8" stop-opacity=".8"/><stop offset="1" stop-color="#3fd9cd" stop-opacity="0"/></linearGradient>
+<linearGradient id="hl2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fd9cd" stop-opacity="0"/><stop offset=".4" stop-color="#fff" stop-opacity=".85"/><stop offset=".7" stop-color="#9ff0e8" stop-opacity=".7"/><stop offset="1" stop-color="#3fd9cd" stop-opacity="0"/></linearGradient>
+<linearGradient id="rib" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d4a47"/><stop offset=".5" stop-color="#0a1112"/><stop offset="1" stop-color="#0c3b39"/></linearGradient>
+</defs>
+<!-- bagliori Tiffany -->
+<ellipse cx="360" cy="40" rx="190" ry="120" fill="#17b8ad" opacity=".55" filter="url(#b1)"/>
+<ellipse cx="40" cy="560" rx="150" ry="200" fill="#17b8ad" opacity=".45" filter="url(#b1)"/>
+<ellipse cx="380" cy="720" rx="120" ry="110" fill="#3fd9cd" opacity=".35" filter="url(#b1)"/>
+<!-- nastro scuro alto: da sinistra in alto verso destra -->
+<path d="M-40 150 C 90 210 190 330 260 470 C 300 550 360 600 440 610 L 440 700 C 340 690 270 620 230 540 C 160 400 70 280 -40 230 Z" fill="url(#rib)" opacity=".9"/>
+<path d="M-40 150 C 90 210 190 330 260 470 C 300 550 360 600 440 610" fill="none" stroke="#3fd9cd" stroke-width="10" opacity=".45" filter="url(#b2)"/>
+<path d="M-40 150 C 90 210 190 330 260 470 C 300 550 360 600 440 610" fill="none" stroke="url(#hl)" stroke-width="2" filter="url(#b3)"/>
+<path d="M-40 230 C 70 280 160 400 230 540 C 270 620 340 690 440 700" fill="none" stroke="url(#hl)" stroke-width="1" opacity=".5"/>
+<!-- seconda onda: da destra in alto verso sinistra in basso -->
+<path d="M440 260 C 330 300 250 420 170 560 C 110 660 40 720 -40 740" fill="none" stroke="#3fd9cd" stroke-width="14" opacity=".35" filter="url(#b2)"/>
+<path d="M440 260 C 330 300 250 420 170 560 C 110 660 40 720 -40 740" fill="none" stroke="url(#hl2)" stroke-width="1.6" filter="url(#b3)"/>
+<!-- onda bassa -->
+<path d="M-40 860 C 60 800 160 790 250 820 C 320 845 380 830 440 790" fill="none" stroke="#3fd9cd" stroke-width="12" opacity=".4" filter="url(#b2)"/>
+<path d="M-40 860 C 60 800 160 790 250 820 C 320 845 380 830 440 790" fill="none" stroke="url(#hl)" stroke-width="1.4"/>
+</svg>
