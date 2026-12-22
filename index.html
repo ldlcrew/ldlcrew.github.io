@@ -850,7 +850,7 @@ const PRODUCTS = [
   { id: "tuta-zip-collo-alto-cargo-black", name: "Tuta zip collo alto e pantalone cargo black", cat: "felpe-tute", sub: "Tuta", img: "tuta-zip-collo-alto-cargo-black.jpg" },
   { id: "tuta-felpa-zip-cappuccio-bordeaux", name: "Tuta felpa zip con cappuccio bordeaux", cat: "felpe-tute", sub: "Tuta", img: "tuta-felpa-zip-cappuccio-bordeaux.jpg" },
   { id: "tuta-felpa-cappuccio-bordeaux", name: "Tuta felpa con cappuccio bordeaux", cat: "felpe-tute", sub: "Tuta", img: "tuta-felpa-cappuccio-bordeaux.jpg", gallery: ["foto/tuta-felpa-cappuccio-bordeaux-1.jpg", "foto/tuta-felpa-cappuccio-bordeaux-2.jpg"], video: "video/tuta-felpa-cappuccio-bordeaux.mp4" },
-  { id: "panta-fondo-ampio-pinces-black", name: "Pantaloni fondo ampio con pinces black", cat: "pantaloni", sub: "Pantaloni fondo ampio", img: "panta-fondo-ampio-pinces-black.jpg" },
+  { id: "panta-fondo-ampio-pinces-black", name: "Pantaloni fondo ampio con pinces black", cat: "pantaloni", sub: "Pantaloni fondo ampio", img: "panta-fondo-ampio-pinces-black.jpg", gallery: ["foto/panta-fondo-ampio-pinces-black-1.jpg"] },
   { id: "panta-fondo-ampio-pinces-moro", name: "Pantaloni fondo ampio con pinces moro", cat: "pantaloni", sub: "Pantaloni fondo ampio", img: "panta-fondo-ampio-pinces-moro.jpg" },
   { id: "giacca-cappuccio-principe-di-galles", name: "Giacca con cappuccio principe di Galles", cat: "capispalla", sub: "Cappotti", img: "giacca-cappuccio-principe-di-galles.jpg" },
   { id: "cappotto-cappuccio-cammello", name: "Cappotto con cappuccio cammello", cat: "capispalla", sub: "Cappotti", img: "cappotto-cappuccio-cammello.jpg" },
@@ -963,7 +963,11 @@ const PRODUCTS = [
   { id: "pantalone-di-tuta-con-inserzione-grigio", name: "Pantalone di tuta con inserzione grigio", cat: "felpe-tute", sub: "Pantaloni tuta", img: "pantalone-di-tuta-con-inserzione-grigio.jpg" },
   { id: "tuta-over-speedline-zip-nera", name: "Tuta over Speedline zip nera", cat: "felpe-tute", sub: "Tuta", img: "tuta-over-speedline-zip-nera.jpg" },
   { id: "tuta-over-speedline-zip-grigia", name: "Tuta over Speedline zip grigia", cat: "felpe-tute", sub: "Tuta", img: "tuta-over-speedline-zip-grigia.jpg" },
-  { id: "tuta-urban-boxy-nera", name: "Tuta urban boxy nera", cat: "felpe-tute", sub: "Tuta", img: "tuta-urban-boxy-nera.jpg" }
+  { id: "tuta-urban-boxy-nera", name: "Tuta urban boxy nera", cat: "felpe-tute", sub: "Tuta", img: "tuta-urban-boxy-nera.jpg" },
+  { id: "coordinato-over-zip-con-colletto-antracite", name: "Coordinato over zip con colletto antracite", cat: "coordinati", sub: "Coordinati lunghi", img: "coordinato-over-zip-con-colletto-antracite.jpg" },
+  { id: "jacket-con-colletto-in-ecopelle-bordeaux", name: "Jacket con colletto in ecopelle bordeaux", cat: "capispalla", sub: "Jacket", img: "jacket-con-colletto-in-ecopelle-bordeaux.jpg" },
+  { id: "jacket-con-colletto-moro", name: "Jacket con colletto moro", cat: "capispalla", sub: "Jacket", img: "jacket-con-colletto-moro.jpg" },
+  { id: "pantaloni-fondo-ampio-con-pinces-grigio", name: "Pantaloni fondo ampio con pinces grigio", cat: "pantaloni", sub: "Pantaloni fondo ampio", img: "pantaloni-fondo-ampio-con-pinces-grigio.jpg" }
 ];
 // ordina i capi: dentro ogni categoria, per tipo come nel menu (es. prima Abiti sartoriali, poi Abiti over)
 { const ord = {}; [...CLOTHES, ACC, SHOES].forEach(c => c.subs.forEach((x, n) => ord[c.id + "|" + x] = n)); const first = {}; PRODUCTS.forEach((p, n) => { if (!(p.cat in first)) first[p.cat] = n; }); const key = PRODUCTS.map((p, n) => [first[p.cat], ord[p.cat + "|" + p.sub] ?? 99, n, p]); key.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]); PRODUCTS.splice(0, PRODUCTS.length, ...key.map(k => k[3])); }
