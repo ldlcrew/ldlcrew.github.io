@@ -967,7 +967,8 @@ const PRODUCTS = [
   { id: "coordinato-over-zip-con-colletto-antracite", name: "Coordinato over zip con colletto antracite", cat: "coordinati", sub: "Coordinati lunghi", img: "coordinato-over-zip-con-colletto-antracite.jpg" },
   { id: "jacket-con-colletto-in-ecopelle-bordeaux", name: "Jacket con colletto in ecopelle bordeaux", cat: "capispalla", sub: "Jacket", img: "jacket-con-colletto-in-ecopelle-bordeaux.jpg" },
   { id: "jacket-con-colletto-moro", name: "Jacket con colletto moro", cat: "capispalla", sub: "Jacket", img: "jacket-con-colletto-moro.jpg" },
-  { id: "pantaloni-fondo-ampio-con-pinces-nero", name: "Pantaloni fondo ampio con pinces nero", cat: "pantaloni", sub: "Pantaloni fondo ampio", img: "pantaloni-fondo-ampio-con-pinces-nero.jpg", gallery: ["foto/pantaloni-fondo-ampio-con-pinces-nero-1.jpg"] }
+  { id: "pantalone-fondo-ampio-the-brothers-pinces-grigio", name: "Pantalone fondo ampio The brothers pinces grigio", cat: "pantaloni", sub: "Pantaloni fondo ampio", img: "pantalone-fondo-ampio-the-brothers-pinces-grigio.jpg" },
+  { id: "pantalone-fondo-ampio-the-brothers-pinces-nero", name: "Pantalone fondo ampio The brothers pinces nero", cat: "pantaloni", sub: "Pantaloni fondo ampio", img: "pantalone-fondo-ampio-the-brothers-pinces-nero.jpg" }
 ];
 // ordina i capi: dentro ogni categoria, per tipo come nel menu (es. prima Abiti sartoriali, poi Abiti over)
 { const ord = {}; [...CLOTHES, ACC, SHOES].forEach(c => c.subs.forEach((x, n) => ord[c.id + "|" + x] = n)); const first = {}; PRODUCTS.forEach((p, n) => { if (!(p.cat in first)) first[p.cat] = n; }); const key = PRODUCTS.map((p, n) => [first[p.cat], ord[p.cat + "|" + p.sub] ?? 99, n, p]); key.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]); PRODUCTS.splice(0, PRODUCTS.length, ...key.map(k => k[3])); }
